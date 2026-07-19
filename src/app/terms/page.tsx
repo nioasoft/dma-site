@@ -4,8 +4,9 @@ import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
     title: 'תנאי שימוש',
-    description: 'תנאי השימוש באתר DMA.',
+    description: 'תנאי השימוש באתר DMA - זכויות יוצרים, אחריות, שימוש בתכנים ויצירת קשר.',
     path: '/terms',
+    noindex: true,
 });
 
 const breadcrumbItems = [

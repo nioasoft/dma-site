@@ -20,7 +20,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     if (!post) {
         return {
-            title: 'Post Not Found',
+            title: 'המאמר לא נמצא',
+            description: 'המאמר שחיפשתם אינו קיים. עיינו בשאר המאמרים בבלוג של DMA.',
+            robots: { index: false, follow: true },
         };
     }
 

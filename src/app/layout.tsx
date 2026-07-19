@@ -84,6 +84,16 @@ export default function RootLayout({
           href="/hero-bg.webp"
           type="image/webp"
         />
+        {/*
+          Section starts at opacity:0 and is revealed by an IntersectionObserver.
+          With JS disabled that observer never runs, so without this override every
+          section below the hero stays invisible. The CSS-module class hash changes
+          per build, but the `Section-module__` prefix is derived from the filename
+          and is stable.
+        */}
+        <noscript>
+          <style>{`[class^="Section-module__"],[class*=" Section-module__"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         {structuredData.map((schema, index) => (
           <script
             key={index}

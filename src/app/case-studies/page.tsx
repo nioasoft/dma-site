@@ -5,7 +5,7 @@ import Link from 'next/link';
 import styles from './page.module.css';
 import { caseStudies, getCategoryLabel, getServiceLabel } from '@/data/caseStudies';
 import BackToTop from '@/components/BackToTop';
-import { createPageMetadata } from '@/lib/seo';
+import { canonicalUrl, createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
     title: 'פרויקטים ותיק עבודות | מתח נמוך ואבטחה באר שבע',
@@ -27,6 +27,7 @@ const structuredData = {
             "@type": "CreativeWork",
             "name": cs.title,
             "description": cs.subtitle,
+            "url": canonicalUrl(`/case-studies/${cs.slug}`),
             "locationCreated": {
                 "@type": "Place",
                 "name": cs.location
@@ -87,7 +88,7 @@ export default function CaseStudiesPage() {
             {/* Projects Grid */}
             <Section id="projects-grid">
                 <div className={styles.grid}>
-                    {caseStudies.map((caseStudy) => (
+                    {caseStudies.map((caseStudy, index) => (
                         <Link
                             key={caseStudy.id}
                             href={`/case-studies/${caseStudy.slug}`}
@@ -99,6 +100,8 @@ export default function CaseStudiesPage() {
                                         src={caseStudy.image}
                                         alt={caseStudy.title}
                                         fill
+                                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                        priority={index === 0}
                                         style={{ objectFit: 'cover' }}
                                     />
                                 </div>
@@ -122,91 +125,6 @@ export default function CaseStudiesPage() {
                     ))}
                 </div>
             </Section>
-
-            {/* Detailed Stories */}
-            {caseStudies.map((caseStudy, index) => (
-                <div key={caseStudy.id}>
-                    <Section
-                        variant={index % 2 === 1 ? 'dark' : undefined}
-                        id={caseStudy.slug}
-                    >
-                        <div className={styles.storyContainer}>
-                            <div className={styles.storyHeader}>
-                                <span className={styles.storyLocation}>{caseStudy.location}</span>
-                                <h2 className={styles.storyTitle}>{caseStudy.title}</h2>
-                                <p className={styles.storySubtitle}>{caseStudy.subtitle}</p>
-                            </div>
-
-                            <div className={styles.storyContent}>
-                                <div className={styles.storySection}>
-                                    <h3>האתגר</h3>
-                                    <div className={styles.challengeText}>
-                                        {caseStudy.challenge.split('\n\n').map((paragraph, i) => (
-                                            <p key={i}>{paragraph}</p>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className={styles.storySection}>
-                                    <h3>הפתרון של DMA</h3>
-                                    <div className={styles.solutionText}>
-                                        {caseStudy.solution.split('\n\n').map((paragraph, i) => (
-                                            <p key={i}>{paragraph}</p>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className={styles.storySection}>
-                                    <h3>הטכנולוגיה</h3>
-                                    <ul className={styles.techList}>
-                                        {caseStudy.technology.map((tech, i) => (
-                                            <li key={i}>{tech}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-
-                                <div className={styles.storySection}>
-                                    <h3>התוצאות</h3>
-                                    <ul className={styles.resultsList}>
-                                        {caseStudy.results.map((result, i) => (
-                                            <li key={i}>{result}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-
-                                {caseStudy.testimonial && (
-                                    <div className={styles.testimonial}>
-                                        <blockquote>"{caseStudy.testimonial.quote}"</blockquote>
-                                        <cite>- {caseStudy.testimonial.author}</cite>
-                                    </div>
-                                )}
-
-                                <div className={styles.relatedServices}>
-                                    <span className={styles.relatedLabel}>שירותים קשורים:</span>
-                                    {caseStudy.relatedServices.map((service) => (
-                                        <Link
-                                            key={service.url}
-                                            href={service.url}
-                                            className={styles.relatedLink}
-                                        >
-                                            {service.title}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </Section>
-
-                    {/* Back to grid link - appears every 4 stories */}
-                    {(index + 1) % 4 === 0 && index !== caseStudies.length - 1 && (
-                        <div className={styles.backToGridContainer}>
-                            <Link href="#projects-grid" className={styles.backToGridLink}>
-                                חזרה לרשימת הפרויקטים
-                            </Link>
-                        </div>
-                    )}
-                </div>
-            ))}
 
             {/* CTA Section */}
             <Section variant="dark" className={styles.ctaSection}>

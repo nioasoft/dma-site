@@ -19,6 +19,26 @@ export function canonicalUrl(path = '/'): string {
     return url.pathname === '/' ? url.origin : url.toString();
 }
 
+/**
+ * Intrinsic dimensions of the OG images shipped in /public.
+ * Declaring dimensions that do not match the file makes Twitter/LinkedIn crop
+ * against the wrong aspect ratio, so every image used as an OG image must be
+ * listed here. Unlisted images fall back to omitting dimensions entirely,
+ * which is safer than asserting a wrong one.
+ */
+const OG_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+    '/og-image.png': { width: 1200, height: 630 },
+};
+
+const SQUARE_OG_FALLBACK = { width: 1024, height: 1024 };
+
+function ogImageDimensions(image: string): { width: number; height: number } | undefined {
+    if (OG_IMAGE_DIMENSIONS[image]) return OG_IMAGE_DIMENSIONS[image];
+    // ponytail: every other OG asset in /public is a 1024x1024 .webp.
+    // Replace this branch with a real entry above if a non-square one is added.
+    return image.endsWith('.webp') ? SQUARE_OG_FALLBACK : undefined;
+}
+
 type PageMetadataOptions = {
     title: string;
     description: string;
@@ -26,6 +46,7 @@ type PageMetadataOptions = {
     keywords?: string[];
     image?: string;
     type?: 'website' | 'article';
+    noindex?: boolean;
 };
 
 export function createPageMetadata({
@@ -35,9 +56,11 @@ export function createPageMetadata({
     keywords,
     image = DEFAULT_OG_IMAGE,
     type = 'website',
+    noindex = false,
 }: PageMetadataOptions): Metadata {
     const url = canonicalUrl(path);
     const imageUrl = absoluteUrl(image);
+    const dimensions = ogImageDimensions(image);
 
     return {
         title,
@@ -46,6 +69,19 @@ export function createPageMetadata({
         alternates: {
             canonical: url,
         },
+        robots: noindex
+            ? { index: false, follow: true }
+            : {
+                  index: true,
+                  follow: true,
+                  googleBot: {
+                      index: true,
+                      follow: true,
+                      'max-image-preview': 'large',
+                      'max-snippet': -1,
+                      'max-video-preview': -1,
+                  },
+              },
         openGraph: {
             title,
             description,
@@ -56,8 +92,7 @@ export function createPageMetadata({
             images: [
                 {
                     url: imageUrl,
-                    width: 1200,
-                    height: 630,
+                    ...dimensions,
                     alt: `${BRAND_SHORT_NAME} - פתרונות מתח נמוך, תקשורת ואבטחה`,
                 },
             ],
@@ -104,8 +139,12 @@ export const localBusinessSchema = {
     email: 'moshe@dma247.net',
     telephone: '+972506883162',
     priceRange: '$$$$',
+    // Service-area business: work is performed at the client's site, so there is
+    // no walk-in storefront address to publish. Google supports this shape via
+    // areaServed + a locality-level address.
     address: {
         '@type': 'PostalAddress',
+        addressLocality: 'באר שבע',
         addressRegion: 'Southern District',
         addressCountry: 'IL',
     },
@@ -154,10 +193,11 @@ type BreadcrumbItem = {
     href?: string;
 };
 
-export function createBreadcrumbSchema(items: BreadcrumbItem[]) {
+export function createBreadcrumbSchema(items: BreadcrumbItem[], path?: string) {
     return {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
+        ...(path ? { '@id': `${canonicalUrl(path)}#breadcrumb` } : {}),
         itemListElement: items.map((item, index) => ({
             '@type': 'ListItem',
             position: index + 1,
@@ -219,7 +259,8 @@ export function createArticleSchema({
     path: string;
     image: string;
     author: string;
-    datePublished?: string;
+    /** Required — an Article without a publish date is invalid structured data. */
+    datePublished: string;
     dateModified?: string;
     keywords: string[];
     articleSection: string;
@@ -227,6 +268,7 @@ export function createArticleSchema({
     return {
         '@context': 'https://schema.org',
         '@type': 'Article',
+        '@id': `${canonicalUrl(path)}#article`,
         headline: title,
         description,
         image: absoluteUrl(image),

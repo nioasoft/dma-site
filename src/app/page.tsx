@@ -8,6 +8,8 @@ import LatestInsights from '@/components/LatestInsights';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
+    // The root layout's title.template does not apply to the root segment's own
+    // page, so the brand suffix is spelled out here deliberately.
     title: 'מתח נמוך, אבטחה ותשתיות יוקרה בישראל | DMA',
     description: 'תכנון וביצוע מערכות מתח נמוך, תקשורת ומיגון למגזר העסקי ולבתי יוקרה. DMA מספקת שקט נפשי דרך טכנולוגיה מתקדמת.',
     path: '/',

@@ -7,7 +7,7 @@ import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import styles from './page.module.css';
 import { Metadata } from 'next';
-import { createArticleSchema, createPageMetadata } from '@/lib/seo';
+import { SITE_URL, absoluteUrl, canonicalUrl, createPageMetadata } from '@/lib/seo';
 
 interface Props {
     params: Promise<{
@@ -15,25 +15,37 @@ interface Props {
     }>;
 }
 
+// Case studies are project write-ups, not dated news articles — Article requires
+// datePublished and we have no real completion dates, so CreativeWork is the
+// honest type here.
 function generateCaseStudySchema(caseStudy: CaseStudy) {
+    const url = canonicalUrl(`/case-studies/${caseStudy.slug}`);
+
     return {
-        ...createArticleSchema({
-            title: caseStudy.title,
-            description: caseStudy.subtitle,
-            path: `/case-studies/${caseStudy.slug}`,
-            image: caseStudy.image,
-            author: 'DMA - Intelligence in Infrastructure',
-            keywords: caseStudy.keywords,
-            articleSection: 'Case Studies',
-        }),
-        "about": {
-            "@type": "Thing",
-            "name": caseStudy.services.map(s => getServiceLabel(s)).join(", ")
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        '@id': `${url}#casestudy`,
+        name: caseStudy.title,
+        headline: caseStudy.title,
+        description: caseStudy.subtitle,
+        url,
+        image: absoluteUrl(caseStudy.image),
+        inLanguage: 'he-IL',
+        keywords: caseStudy.keywords.join(', '),
+        creator: {
+            '@id': `${SITE_URL}/#organization`,
         },
-        "locationCreated": {
-            "@type": "Place",
-            "name": caseStudy.location
-        }
+        provider: {
+            '@id': `${SITE_URL}/#localbusiness`,
+        },
+        about: {
+            '@type': 'Thing',
+            name: caseStudy.services.map(s => getServiceLabel(s)).join(', '),
+        },
+        locationCreated: {
+            '@type': 'Place',
+            name: caseStudy.location,
+        },
     };
 }
 
@@ -43,14 +55,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     if (!caseStudy) {
         return {
-            title: 'Case Study Not Found',
+            title: 'הפרויקט לא נמצא',
+            description: 'הפרויקט שחיפשתם אינו קיים. עיינו בשאר הפרויקטים של DMA.',
+            robots: { index: false, follow: true },
         };
     }
 
-    const servicesText = caseStudy.services.map(s => getServiceLabel(s)).join(', ');
+    // City only — the full `location` repeats the neighbourhood and pushed titles
+    // past ~90 chars once the "| DMA" template was applied.
+    const city = caseStudy.location.split(',').pop()?.trim() ?? caseStudy.location;
 
-    const title = `${caseStudy.title} | פרויקט ${servicesText} ${caseStudy.location}`;
-    const description = `${caseStudy.subtitle}. ${caseStudy.results[0]}. פרויקט ${servicesText} ב${caseStudy.location}.`;
+    // Several titles already name the city ("...לוילה באופקים"); appending it again
+    // reads as duplication in the SERP.
+    const title = caseStudy.title.includes(city)
+        ? caseStudy.title
+        : `${caseStudy.title} | ${city}`;
+    const description = `${caseStudy.subtitle}. ${caseStudy.results[0]}`;
     const baseMetadata = createPageMetadata({
         title,
         description,

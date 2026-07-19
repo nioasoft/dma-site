@@ -5,7 +5,7 @@ import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
-import styles from '../smart-home/page.module.css';
+import styles from '../service-page.module.css';
 
 export const metadata = createPageMetadata(servicesSeo.accessControl);
 

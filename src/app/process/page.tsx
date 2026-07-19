@@ -4,7 +4,7 @@ import styles from './page.module.css';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
-    title: 'תהליך העבודה',
+    title: 'תהליך העבודה | מתכנון הנדסי ועד מסירה',
     description: 'כך אנחנו עובדים: מתכנון הנדסי מדויק ועד למסירה והדרכה. תהליך עבודה סדור ומקצועי.',
     path: '/process',
 });
