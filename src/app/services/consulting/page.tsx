@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
 import Link from 'next/link';
-import styles from '../smart-home/page.module.css';
+import styles from '../service-page.module.css';
 
 export const metadata = createPageMetadata(servicesSeo.consulting);
 

@@ -4,7 +4,7 @@ import styles from './page.module.css';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
-    title: 'שאלות נפוצות',
+    title: 'שאלות נפוצות | מתח נמוך, אבטחה ותקשורת',
     description: 'תשובות לשאלות נפוצות בנושאי מתח נמוך, אבטחה, תקשורת ותהליך העבודה עם DMA.',
     path: '/faq',
 });

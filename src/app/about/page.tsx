@@ -5,7 +5,7 @@ import { createPageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
 
 export const metadata = createPageMetadata({
-  title: 'אודות DMA | הסיפור שלנו',
+  title: 'אודות | הסיפור שלנו',
   description: 'DMA - מעל 15 שנות ניסיון בתשתיות מתח נמוך ואבטחה. הכירו את דוד משה אביטבול והפילוסופיה שמאחורי החברה.',
   path: '/about',
   image: '/vision-bg.webp',

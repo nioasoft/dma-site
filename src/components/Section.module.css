@@ -7,6 +7,18 @@
     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
+/*
+ * Without JS the IntersectionObserver never runs, so every section below the
+ * hero would stay at opacity:0 forever. Reveal everything when motion is
+ * reduced, and see the <noscript> override in globals.css for the JS-off case.
+ */
+@media (prefers-reduced-motion: reduce) {
+    .section {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 .section.visible {
     opacity: 1;
     transform: translateY(0);

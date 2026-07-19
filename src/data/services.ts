@@ -63,13 +63,4 @@ export const servicesSeo = {
         image: '/images/services/cyber/firewall-hardware.webp',
         keywords: ['סייבר לבית', 'אבטחת רשת', 'VLAN', 'VPN מאובטח'],
     },
-    smartHome: {
-        title: 'מערכות בית חכם יוקרתיות',
-        description: 'מערכות בית חכם יוקרתיות: תאורה, אקלים, וילונות ומולטימדיה בשליטה אחת. KNX, Control4, Loxone ו-Crestron.',
-        path: '/services/smart-home',
-        name: 'מערכות בית חכם יוקרתיות',
-        serviceType: ['בית חכם', 'KNX', 'Control4', 'אוטומציה לבית'],
-        image: '/images/services/smart-home/control-panel.webp',
-        keywords: ['בית חכם', 'KNX', 'Control4', 'אוטומציה לבית'],
-    },
 } satisfies Record<string, ServiceSeo>;

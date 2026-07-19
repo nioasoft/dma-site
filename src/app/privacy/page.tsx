@@ -6,6 +6,7 @@ export const metadata = createPageMetadata({
     title: 'מדיניות פרטיות',
     description: 'מדיניות הפרטיות של DMA - כיצד אנו שומרים על המידע שלכם.',
     path: '/privacy',
+    noindex: true,
 });
 
 const breadcrumbItems = [
