@@ -22,7 +22,8 @@ export default function Blog() {
         <main>
             <Section variant="hero" className={styles.hero}>
                 <Breadcrumbs items={breadcrumbItems} />
-                <h1 className={styles.heroTitle}>Intelligence Center</h1>
+                <span className="kicker" lang="en" dir="ltr">Intelligence Center</span>
+                <h1 className={styles.heroTitle}>מרכז הידע של DMA: מתח נמוך, אבטחה ותקשורת</h1>
                 <p className={styles.heroSubtitle}>
                     תובנות, חידושים ומדריכים מעולם המתח הנמוך, האבטחה והתקשורת.
                 </p>
@@ -35,7 +36,7 @@ export default function Blog() {
                             <div className={styles.imageWrapper}>
                                 <Image
                                     src={post.image}
-                                    alt={`${post.title} - מאמר בנושא ${post.category} מאת DMA`}
+                                    alt={post.imageAlt ?? `${post.title} - מאמר בנושא ${post.category} מאת DMA`}
                                     fill
                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                     className={styles.image}
@@ -43,7 +44,7 @@ export default function Blog() {
                                 <span className={styles.category}>{post.category}</span>
                             </div>
                             <div className={styles.content}>
-                                <h3 className={styles.title}>{post.title}</h3>
+                                <h2 className={styles.title}>{post.title}</h2>
                                 <p className={styles.excerpt}>{post.excerpt}</p>
                                 <span className={styles.readMore}>← קרא עוד</span>
                             </div>

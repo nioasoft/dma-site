@@ -1,7 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import styles from '@/app/contact/page.module.css';
 import { useState } from 'react';
+import { contactSchema } from '@/schemas/contact';
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
 
@@ -10,13 +12,21 @@ export default function ContactForm() {
         name: '',
         email: '',
         phone: '',
-        message: ''
+        message: '',
+        website: ''
     });
     const [status, setStatus] = useState<FormStatus>('idle');
     const [errorMessage, setErrorMessage] = useState('');
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        const parsed = contactSchema.safeParse(formData);
+        if (!parsed.success) {
+            setStatus('error');
+            setErrorMessage(parsed.error.issues[0].message);
+            return;
+        }
+
         setStatus('loading');
         setErrorMessage('');
 
@@ -36,7 +46,7 @@ export default function ContactForm() {
             }
 
             setStatus('success');
-            setFormData({ name: '', email: '', phone: '', message: '' });
+            setFormData({ name: '', email: '', phone: '', message: '', website: '' });
         } catch (error) {
             setStatus('error');
             setErrorMessage(error instanceof Error ? error.message : 'שגיאה בשליחת ההודעה');
@@ -81,12 +91,26 @@ export default function ContactForm() {
                 </div>
             )}
 
+            <div className={styles.honeypot} aria-hidden="true">
+                <label htmlFor="website">אין למלא שדה זה</label>
+                <input
+                    type="text"
+                    id="website"
+                    name="website"
+                    value={formData.website}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                />
+            </div>
+
             <div className={styles.formGroup}>
                 <label htmlFor="name">שם מלא *</label>
                 <input
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -103,6 +127,8 @@ export default function ContactForm() {
                     type="email"
                     id="email"
                     name="email"
+                    autoComplete="email"
+                    dir="ltr"
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -119,6 +145,8 @@ export default function ContactForm() {
                     type="tel"
                     id="phone"
                     name="phone"
+                    autoComplete="tel"
+                    dir="ltr"
                     value={formData.phone}
                     onChange={handleChange}
                     required
@@ -153,6 +181,9 @@ export default function ContactForm() {
             >
                 {status === 'loading' ? 'שולח...' : 'שלח הודעה'}
             </button>
+            <p className={styles.privacyNote}>
+                הפרטים ישמשו רק כדי לחזור אליכם בנוגע לפנייה. <Link href="/privacy">מדיניות הפרטיות</Link>
+            </p>
         </form>
     );
 }

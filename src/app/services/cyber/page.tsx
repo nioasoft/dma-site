@@ -1,6 +1,9 @@
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import QuickAnswer from '@/components/QuickAnswer';
+import ServiceExtras from '@/components/ServiceExtras';
+import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
 import Link from 'next/link';
@@ -29,6 +32,8 @@ export default function Cyber() {
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>
+                    <QuickAnswer text={serviceContent.cyber.summary} />
+
                     <Image
                         src="/images/services/cyber/firewall-hardware.webp"
                         alt="ציוד חומת אש מקצועית"
@@ -123,6 +128,8 @@ export default function Cyber() {
                         <li>תמיכה שוטפת ועדכוני אבטחה</li>
                         <li>סודיות מוחלטת</li>
                     </ul>
+
+                    <ServiceExtras content={serviceContent.cyber} />
 
                     <div style={{ marginTop: '3rem', textAlign: 'center' }}>
                         <Link href="/contact" style={{

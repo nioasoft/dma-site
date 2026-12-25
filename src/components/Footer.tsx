@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import styles from './Footer.module.css';
 import Image from 'next/image';
+import { OPEN_PRIVACY_SETTINGS_EVENT } from './CookieConsent';
 
 const Footer = () => {
     return (
@@ -21,9 +22,11 @@ const Footer = () => {
                             />
                         </Link>
                         <p className={styles.tagline}>Architecture of Peace of Mind.</p>
-                        <div className={styles.social}>
-                            {/* Social icons can go here */}
-                        </div>
+                        <address className={styles.address}>
+                            <span>באר שבע, שירות בכל הארץ</span>
+                            <a href="tel:+972506883162" dir="ltr">050-688-3162</a>
+                            <a href="mailto:moshe@dma247.net" dir="ltr">moshe@dma247.net</a>
+                        </address>
                     </div>
 
                     <div className={styles.linksColumn}>
@@ -52,14 +55,23 @@ const Footer = () => {
                         <Link href="/contact">צור קשר</Link>
                         <Link href="/privacy">מדיניות פרטיות</Link>
                         <Link href="/terms">תנאי שימוש</Link>
+                        <Link href="/accessibility">הצהרת נגישות</Link>
                     </div>
                 </div>
 
                 <div className={styles.bottomBar}>
                     <div className={styles.legalLinks}>
+                        <button
+                            type="button"
+                            className={styles.shareButton}
+                            onClick={() => window.dispatchEvent(new Event(OPEN_PRIVACY_SETTINGS_EVENT))}
+                        >
+                            הגדרות עוגיות
+                        </button>
                         <p>© {new Date().getFullYear()} DMA. All rights reserved.</p>
                     </div>
                     <button
+                        type="button"
                         className={styles.shareButton}
                         onClick={() => {
                             if (navigator.share) {

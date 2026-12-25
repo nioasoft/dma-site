@@ -1,54 +1,48 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { readConsent, saveConsent, subscribeToConsent } from '@/lib/consent';
 import styles from './CookieConsent.module.css';
 
+export const OPEN_PRIVACY_SETTINGS_EVENT = 'dma-open-privacy-settings';
+
 export default function CookieConsent() {
-    const [isVisible, setIsVisible] = useState(false);
+    // Server snapshot counts as answered, so the banner never flashes in SSR HTML.
+    const consent = useSyncExternalStore(subscribeToConsent, readConsent, () => 'declined' as const);
+    const [reopened, setReopened] = useState(false);
 
     useEffect(() => {
-        // Check if user has already made a choice
-        const consent = localStorage.getItem('cookieConsent');
-        if (!consent) {
-            // Small delay for animation
-            const timer = setTimeout(() => setIsVisible(true), 1000);
-            return () => clearTimeout(timer);
-        }
+        const open = () => setReopened(true);
+        window.addEventListener(OPEN_PRIVACY_SETTINGS_EVENT, open);
+        return () => window.removeEventListener(OPEN_PRIVACY_SETTINGS_EVENT, open);
     }, []);
 
-    const handleAccept = () => {
-        localStorage.setItem('cookieConsent', 'accepted');
-        setIsVisible(false);
-        // Here you would typically initialize analytics
-    };
+    if (consent !== 'unset' && !reopened) return null;
 
-    const handleDecline = () => {
-        localStorage.setItem('cookieConsent', 'declined');
-        setIsVisible(false);
+    const choose = (status: 'accepted' | 'declined') => {
+        saveConsent(status);
+        setReopened(false);
     };
-
-    if (!isVisible) return null;
 
     return (
-        <div className={`${styles.banner} ${isVisible ? styles.visible : ''}`}>
+        <section className={`${styles.banner} ${styles.visible}`} aria-label="הגדרות עוגיות ופרטיות">
             <div className={styles.content}>
                 <div className={styles.text}>
                     <p>
-                        אתר זה משתמש ב"עוגיות" (Cookies) לצורך שיפור חווית הגלישה וניתוח סטטיסטי.
-                        המשך הגלישה באתר מהווה הסכמה לשימוש זה. למידע נוסף ניתן לעיין ב
+                        נשמח להשתמש בעוגיות של Google Analytics כדי להבין אילו עמודים באתר עוזרים לכם. הן יופעלו רק אם תסכימו, ואפשר לשנות את הבחירה בכל רגע בתחתית האתר. פרטים ב
                         <Link href="/privacy">מדיניות הפרטיות</Link>.
                     </p>
                 </div>
                 <div className={styles.buttons}>
-                    <button onClick={handleDecline} className={`${styles.button} ${styles.declineButton}`}>
+                    <button type="button" onClick={() => choose('declined')} className={`${styles.button} ${styles.declineButton}`}>
                         רק הכרחיות
                     </button>
-                    <button onClick={handleAccept} className={`${styles.button} ${styles.acceptButton}`}>
+                    <button type="button" onClick={() => choose('accepted')} className={`${styles.button} ${styles.acceptButton}`}>
                         אני מסכים
                     </button>
                 </div>
             </div>
-        </div>
+        </section>
     );
 }

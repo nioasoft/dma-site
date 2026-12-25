@@ -15,7 +15,7 @@ export const servicesSeo = {
         path: '/services/consulting',
         name: 'ייעוץ ותכנון מערכות מתח נמוך',
         serviceType: ['ייעוץ מתח נמוך', 'תכנון תשתיות תקשורת', 'תכנון מערכות אבטחה'],
-        image: '/og-image.png',
+        image: '/images/services/consulting/planning.webp',
         keywords: ['ייעוץ מתח נמוך', 'תכנון מערכות מתח נמוך', 'תכנון תקשורת', 'תכנון אבטחה'],
     },
     security: {

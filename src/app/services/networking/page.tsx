@@ -1,6 +1,9 @@
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import QuickAnswer from '@/components/QuickAnswer';
+import ServiceExtras from '@/components/ServiceExtras';
+import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
 import Image from 'next/image';
@@ -28,6 +31,8 @@ export default function Networking() {
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>
+                    <QuickAnswer text={serviceContent.networking.summary} />
+
                     <Image
                         src="/images/services/networking/wifi-enterprise.webp"
                         alt="נקודת גישה WiFi מקצועית מותקנת בתקרה"
@@ -128,6 +133,8 @@ export default function Networking() {
                             </p>
                         </div>
                     </div>
+
+                    <ServiceExtras content={serviceContent.networking} />
                 </div>
             </Section>
         </main>

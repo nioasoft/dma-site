@@ -20,7 +20,8 @@ export default function Contact() {
         <main>
             <Section variant="hero" className={styles.hero}>
                 <Breadcrumbs items={breadcrumbItems} />
-                <h1 className={styles.heroTitle}>Let's Talk Security</h1>
+                <span className="kicker" lang="en" dir="ltr">Let&apos;s Talk Security</span>
+                <h1 className={styles.heroTitle}>צור קשר לייעוץ במתח נמוך ואבטחה</h1>
                 <p className={styles.heroSubtitle}>
                     מוכנים לשדרג את השקט הנפשי שלכם? השאירו פרטים ונחזור אליכם לתיאום פגישת ייעוץ.
                 </p>
@@ -29,7 +30,7 @@ export default function Contact() {
             <Section className={styles.formSection}>
                 <div className={styles.container}>
                     <div className={styles.infoSide}>
-                        <h3>למה לבחור ב-DMA?</h3>
+                        <h2>למה לבחור ב-DMA?</h2>
 
                         <div className={styles.statsRow}>
                             <div className={styles.statBox}>
@@ -43,14 +44,22 @@ export default function Contact() {
                         </div>
 
                         <div className={styles.coverageSection}>
-                            <h4>פריסה ארצית מלאה</h4>
+                            <h3>פריסה ארצית מלאה</h3>
                             <p>מהגליל ועד אילת - אנחנו מגיעים לכל מקום בישראל. פרויקטים בהרצליה פיתוח, קיסריה, סביון, ובכל רחבי הארץ.</p>
                         </div>
 
                         <div className={styles.contactInfo}>
                             <div className={styles.infoItem}>
-                                <span className={styles.icon}>📧</span>
-                                <p>moshe@dma247.net</p>
+                                <span className={styles.icon} aria-hidden="true">📞</span>
+                                <a href="tel:+972506883162" dir="ltr">050-688-3162</a>
+                            </div>
+                            <div className={styles.infoItem}>
+                                <span className={styles.icon} aria-hidden="true">📧</span>
+                                <a href="mailto:moshe@dma247.net" dir="ltr">moshe@dma247.net</a>
+                            </div>
+                            <div className={styles.infoItem}>
+                                <span className={styles.icon} aria-hidden="true">📍</span>
+                                <p>באר שבע</p>
                             </div>
                         </div>
 

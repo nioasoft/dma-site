@@ -2,6 +2,7 @@ import Section from '@/components/Section';
 import styles from './page.module.css';
 import Link from 'next/link';
 import Image from 'next/image';
+import PillarCard from '@/components/PillarCard';
 import Process from '@/components/Process';
 import ExpertProfile from '@/components/ExpertProfile';
 import LatestInsights from '@/components/LatestInsights';
@@ -14,6 +15,27 @@ export const metadata = createPageMetadata({
     description: 'תכנון וביצוע מערכות מתח נמוך, תקשורת ומיגון למגזר העסקי ולבתי יוקרה. DMA מספקת שקט נפשי דרך טכנולוגיה מתקדמת.',
     path: '/',
 });
+
+const pillars = [
+    {
+        number: '01',
+        title: 'ארכיטקטורה',
+        titleEn: 'Architecture',
+        description: "אנחנו לא 'מתקינים'. אנחנו מתכננים. כל פרויקט מתחיל בשרטוט הנדסי מדויק.",
+    },
+    {
+        number: '02',
+        title: 'אסתטיקה',
+        titleEn: 'Aesthetics',
+        description: 'טכנולוגיה צריכה להיות שקופה. אנחנו עובדים צמוד עם האדריכל כדי להעלים את הכבלים.',
+    },
+    {
+        number: '03',
+        title: 'אמינות',
+        titleEn: 'Reliability',
+        description: 'מערכות יציבות שלא דורשות ריסטרט כל שבוע. ציוד ברמה צבאית/תעשייתית בלבד.',
+    },
+];
 
 export default function Home() {
     return (
@@ -52,15 +74,15 @@ export default function Home() {
                 <h2 className={styles.sectionTitle}>מה אנחנו מציעים</h2>
                 <div className={styles.uvpGrid}>
                     <div className={styles.uvpCard}>
-                        <h3>Security</h3>
+                        <h3>אבטחה <span className={styles.titleEn} lang="en" dir="ltr">Security</span></h3>
                         <p>מערכות אבטחה היקפיות עם אנליטיקה מתקדמת לזיהוי איומים בזמן אמת.</p>
                     </div>
                     <div className={styles.uvpCard}>
-                        <h3>Communication</h3>
+                        <h3>תקשורת <span className={styles.titleEn} lang="en" dir="ltr">Communication</span></h3>
                         <p>תשתיות תקשורת ו-WiFi ברמת Enterprise לכיסוי מושלם ומהירות מקסימלית.</p>
                     </div>
                     <div className={styles.uvpCard}>
-                        <h3>Integration</h3>
+                        <h3>אינטגרציה <span className={styles.titleEn} lang="en" dir="ltr">Integration</span></h3>
                         <p>אינטגרציה מלאה של כל המערכות לממשק שליטה אחד פשוט ואינטואיטיבי.</p>
                     </div>
                 </div>
@@ -93,22 +115,9 @@ export default function Home() {
             <Section variant="dark" id="pillars">
                 <h2 className={styles.sectionTitle}>עמודי התווך שלנו</h2>
                 <div className={styles.pillarsGrid}>
-                    {/* Assuming PillarCard is a component or a placeholder for now */}
-                    <div className={styles.pillarCard}>
-                        <span className={styles.pillarNumber}>01</span>
-                        <h3>Architecture</h3>
-                        <p>אנחנו לא 'מתקינים'. אנחנו מתכננים. כל פרויקט מתחיל בשרטוט הנדסי מדויק.</p>
-                    </div>
-                    <div className={styles.pillarCard}>
-                        <span className={styles.pillarNumber}>02</span>
-                        <h3>Aesthetics</h3>
-                        <p>טכנולוגיה צריכה להיות שקופה. אנחנו עובדים צמוד עם האדריכל כדי להעלים את הכבלים.</p>
-                    </div>
-                    <div className={styles.pillarCard}>
-                        <span className={styles.pillarNumber}>03</span>
-                        <h3>Reliability</h3>
-                        <p>מערכות יציבות שלא דורשות ריסטרט כל שבוע. ציוד ברמה צבאית/תעשייתית בלבד.</p>
-                    </div>
+                    {pillars.map((pillar) => (
+                        <PillarCard key={pillar.number} {...pillar} />
+                    ))}
                 </div>
             </Section>
 

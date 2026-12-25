@@ -1,6 +1,9 @@
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import QuickAnswer from '@/components/QuickAnswer';
+import ServiceExtras from '@/components/ServiceExtras';
+import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
 import Image from 'next/image';
@@ -28,6 +31,8 @@ export default function Security() {
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>
+                    <QuickAnswer text={serviceContent.security.summary} />
+
                     <Image
                         src="/images/services/security/security-camera.webp"
                         alt="מצלמת אבטחה חיצונית עם AI"
@@ -104,6 +109,8 @@ export default function Security() {
                         <li><strong>ציוד תעשייתי</strong> - אנחנו לא עובדים עם ציוד סיני זול. רק מותגים מוכחים: Axis, Hikvision Pro, Hanwha, Bosch.</li>
                         <li><strong>סייבר מובנה</strong> - כל מצלמה על רשת מבודדת, גישה מוצפנת, ללא סיסמאות ברירת מחדל.</li>
                     </ul>
+
+                    <ServiceExtras content={serviceContent.security} />
                 </div>
             </Section>
         </main>

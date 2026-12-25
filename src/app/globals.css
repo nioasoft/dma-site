@@ -105,3 +105,15 @@ p {
     transform: translateY(0);
   }
 }
+
+/* Small English line above a Hebrew heading. */
+.kicker {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: hsl(var(--color-primary));
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+}

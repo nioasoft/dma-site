@@ -52,7 +52,7 @@
     border-inline-end: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.infoSide h3 {
+.infoSide h2 {
     font-size: 1.5rem;
     margin-bottom: var(--spacing-lg);
     color: hsl(var(--color-primary));
@@ -70,6 +70,15 @@
     gap: var(--spacing-sm);
     color: #e0e0e0;
     font-size: 1.1rem;
+}
+
+.infoItem a {
+    color: inherit;
+}
+
+.infoItem a:hover,
+.infoItem a:focus-visible {
+    color: hsl(var(--color-primary));
 }
 
 .icon {
@@ -110,7 +119,7 @@
     margin-bottom: var(--spacing-lg);
 }
 
-.coverageSection h4 {
+.coverageSection h3 {
     color: #fff;
     margin-bottom: var(--spacing-xs);
     font-size: 1.1rem;
@@ -269,4 +278,21 @@
     .heroTitle {
         font-size: 2.5rem;
     }
+}
+
+.honeypot {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.privacyNote {
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.privacyNote a {
+    text-decoration: underline;
 }

@@ -7,24 +7,27 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seo:geo:audit": "node scripts/seo-geo-audit.mjs"
+    "seo:geo:audit": "node scripts/seo-geo-audit.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "^16.0.7",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1",
-    "resend": "^6.5.2",
-    "sharp": "^0.34.5"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.51.2",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
-    "critters": "^0.0.23",
     "eslint": "^9",
-    "eslint-config-next": "16.0.4",
-    "typescript": "^5"
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "browserslist": [
     "chrome >= 111",
