@@ -1,8 +1,8 @@
 import Section from '@/components/Section';
-import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import QuickAnswer from '@/components/QuickAnswer';
 import ServiceExtras from '@/components/ServiceExtras';
+import ServiceHero from '@/components/ServiceHero';
 import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
@@ -22,13 +22,12 @@ export default function AccessControl() {
     return (
         <main>
             <JsonLd data={createServiceSchema(servicesSeo.accessControl)} />
-            <Section variant="hero" className={styles.hero}>
-                <Breadcrumbs items={breadcrumbItems} />
-                <h1 className={styles.heroTitle}>בקרת כניסה וזיהוי ביומטרי</h1>
-                <p className={styles.heroSubtitle}>
-                    המפתח נשאר בהיסטוריה. הפנים שלכם הן המפתח הכי בטוח בעולם.
-                </p>
-            </Section>
+            <ServiceHero
+                system="accessControl"
+                breadcrumbs={breadcrumbItems}
+                title="בקרת כניסה וזיהוי ביומטרי"
+                subtitle="המפתח נשאר בהיסטוריה. הפנים שלכם הן המפתח הכי בטוח בעולם."
+            />
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>

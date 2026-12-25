@@ -1,3 +1,4 @@
+import CountUp from './CountUp';
 import Section from './Section';
 import styles from './ExpertProfile.module.css';
 import Image from 'next/image';
@@ -51,15 +52,15 @@ const ExpertProfile = () => {
                     </div>
                     <div className={styles.stats}>
                         <div className={styles.stat}>
-                            <span className={styles.statNumber}>15+</span>
+                            <span className={styles.statNumber}><CountUp value="15+" /></span>
                             <span className={styles.statLabel}>שנות ניסיון</span>
                         </div>
                         <div className={styles.stat}>
-                            <span className={styles.statNumber}>500+</span>
+                            <span className={styles.statNumber}><CountUp value="500+" /></span>
                             <span className={styles.statLabel}>פרויקטים</span>
                         </div>
                         <div className={styles.stat}>
-                            <span className={styles.statNumber}>100%</span>
+                            <span className={styles.statNumber}><CountUp value="100%" /></span>
                             <span className={styles.statLabel}>שביעות רצון</span>
                         </div>
                     </div>

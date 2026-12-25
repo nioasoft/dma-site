@@ -5,7 +5,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: linear-gradient(to bottom, #000, var(--color-background));
+    background: linear-gradient(to bottom, #000, hsl(var(--color-background)));
     padding-top: 100px;
 }
 
@@ -56,15 +56,15 @@
 .stepNumber {
     flex: 0 0 80px;
     height: 80px;
-    background: var(--color-background);
-    border: 2px solid var(--color-primary);
+    background: hsl(var(--color-background));
+    border: 2px solid hsl(var(--color-primary));
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--color-primary);
+    color: hsl(var(--color-primary));
     z-index: 1;
     margin-left: var(--spacing-lg);
 }
@@ -85,7 +85,7 @@
 
 .stepNote {
     font-size: 0.9rem;
-    color: var(--color-primary);
+    color: hsl(var(--color-primary));
     margin-bottom: var(--spacing-md);
     font-style: italic;
 }
@@ -131,5 +131,36 @@
 
     .heroTitle {
         font-size: 2.5rem;
+    }
+}
+/* The cable between the steps lights up as the reader moves down the page. */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .timeline::after {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            right: 40px;
+            width: 2px;
+            background: hsl(var(--color-primary));
+            box-shadow: 0 0 12px hsl(var(--color-primary) / 0.8);
+            transform: scaleY(0);
+            transform-origin: top;
+            animation: light linear both;
+            animation-timeline: view();
+            animation-range: cover 50vh cover calc(100% - 50vh);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .timeline::after {
+            right: 20px;
+        }
+    }
+}
+
+@keyframes light {
+    to {
+        transform: scaleY(1);
     }
 }

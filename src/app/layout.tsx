@@ -62,6 +62,7 @@ import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
+import TiltEffect from "@/components/TiltEffect";
 
 // Lazy load non-critical components
 const FloatingBanner = dynamic(() => import("@/components/FloatingBanner"));
@@ -78,12 +79,6 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl">
       <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/hero-bg.webp"
-          type="image/webp"
-        />
         {/*
           Section starts at opacity:0 and is revealed by an IntersectionObserver.
           With JS disabled that observer never runs, so without this override every
@@ -92,7 +87,7 @@ export default function RootLayout({
           and is stable.
         */}
         <noscript>
-          <style>{`[class^="Section-module__"],[class*=" Section-module__"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[class^="Section-module__"],[class*=" Section-module__"]{opacity:1!important;transform:none!important}[data-house-tour]{height:auto!important}`}</style>
         </noscript>
         {structuredData.map((schema, index) => (
           <script
@@ -115,6 +110,7 @@ export default function RootLayout({
         <Footer />
         <CookieConsent />
         <Analytics />
+        <TiltEffect />
       </body>
     </html>
   );

@@ -1,8 +1,8 @@
 import Section from '@/components/Section';
-import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import QuickAnswer from '@/components/QuickAnswer';
 import ServiceExtras from '@/components/ServiceExtras';
+import ServiceHero from '@/components/ServiceHero';
 import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
@@ -21,13 +21,12 @@ export default function Networking() {
     return (
         <main>
             <JsonLd data={createServiceSchema(servicesSeo.networking)} />
-            <Section variant="hero" className={styles.hero}>
-                <Breadcrumbs items={breadcrumbItems} />
-                <h1 className={styles.heroTitle}>תשתיות רשת ו-WiFi מקצועי לבית ולעסק</h1>
-                <p className={styles.heroSubtitle}>
-                    קניתם את הראוטר הכי יקר בחנות, ועדיין אין קליטה בממ״ד. הבעיה היא לא הציוד. היא התכנון.
-                </p>
-            </Section>
+            <ServiceHero
+                system="networking"
+                breadcrumbs={breadcrumbItems}
+                title="תשתיות רשת ו-WiFi מקצועי לבית ולעסק"
+                subtitle="קניתם את הראוטר הכי יקר בחנות, ועדיין אין קליטה בממ״ד. הבעיה היא לא הציוד. היא התכנון."
+            />
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>

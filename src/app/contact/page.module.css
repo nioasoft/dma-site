@@ -23,7 +23,7 @@
 }
 
 .formSection {
-    background: var(--color-background);
+    background: hsl(var(--color-background));
 }
 
 .container {

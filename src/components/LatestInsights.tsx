@@ -16,7 +16,7 @@ const LatestInsights = () => {
 
             <div className={styles.grid}>
                 {latestPosts.map((post) => (
-                    <Link href={`/blog/${post.slug}`} key={post.id} className={styles.card}>
+                    <Link href={`/blog/${post.slug}`} key={post.id} className={styles.card} data-tilt>
                         <div className={styles.imageWrapper}>
                             <Image
                                 src={post.image}

@@ -1,9 +1,5 @@
 .hero {
     min-height: 90vh;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('/hero-bg.webp');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     text-align: center;
     justify-content: center;
 }
@@ -29,6 +25,8 @@
     max-width: 100%;
     height: auto;
     margin-bottom: var(--spacing-sm);
+    transform: perspective(700px) rotateY(calc(var(--px, 0) * 9deg)) rotateX(calc(var(--py, 0) * -7deg));
+    transition: transform 0.6s ease-out;
 }
 
 .heroSubtitle {
@@ -91,7 +89,7 @@
 
 .uvpCard:hover {
     background: rgba(255, 255, 255, 0.02);
-    border-color: var(--color-primary);
+    border-color: hsl(var(--color-primary));
     transform: translateY(-5px);
 }
 
@@ -132,7 +130,7 @@
 
 .audienceGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--spacing-lg);
     margin-top: var(--spacing-lg);
 }
@@ -144,7 +142,7 @@
 
 .audienceCard h3 {
     font-size: 1.3rem;
-    color: var(--color-primary);
+    color: hsl(var(--color-primary));
     margin-bottom: var(--spacing-sm);
 }
 
@@ -284,11 +282,13 @@
     color: hsl(var(--color-primary));
 }
 
-@media (max-width: 768px) {
-    .hero {
-        background-attachment: scroll;
+@media (max-width: 1000px) {
+    .audienceGrid {
+        grid-template-columns: repeat(2, 1fr);
     }
+}
 
+@media (max-width: 768px) {
     .heroTitle {
         font-size: 2.2rem;
     }
@@ -307,6 +307,10 @@
 }
 
 @media (max-width: 480px) {
+    .audienceGrid {
+        grid-template-columns: 1fr;
+    }
+
     .heroTitle {
         font-size: 2.5rem;
     }

@@ -4,6 +4,8 @@ import styles from './page.module.css';
 import Image from 'next/image';
 import Link from 'next/link';
 import { blogPosts } from '@/data/blogPosts';
+import FilterGrid from '@/components/FilterGrid';
+import { buildFilterOptions } from '@/lib/filters';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
@@ -30,9 +32,15 @@ export default function Blog() {
             </Section>
 
             <Section>
-                <div className={styles.grid}>
-                    {blogPosts.map((post) => (
-                        <Link href={`/blog/${post.slug}`} key={post.id} className={styles.card}>
+                <FilterGrid
+                    label="סינון מאמרים לפי נושא"
+                    options={buildFilterOptions(blogPosts, (post) => [post.category], (category) => category)}
+                    className={styles.grid}
+                    items={blogPosts.map((post) => ({
+                        id: post.id,
+                        keys: [post.category],
+                        node: (
+                        <Link href={`/blog/${post.slug}`} className={styles.card} data-tilt>
                             <div className={styles.imageWrapper}>
                                 <Image
                                     src={post.image}
@@ -49,8 +57,9 @@ export default function Blog() {
                                 <span className={styles.readMore}>← קרא עוד</span>
                             </div>
                         </Link>
-                    ))}
-                </div>
+                        ),
+                    }))}
+                />
             </Section>
         </main>
     );

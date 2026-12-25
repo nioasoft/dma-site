@@ -1,5 +1,5 @@
 import Section from '@/components/Section';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import ServiceHero from '@/components/ServiceHero';
 import styles from './page.module.css';
 import Link from 'next/link';
 import { createPageMetadata } from '@/lib/seo';
@@ -18,18 +18,12 @@ const breadcrumbItems = [
 export default function Services() {
     return (
         <main>
-            <Section variant="hero" className={styles.hero}>
-                <Breadcrumbs items={breadcrumbItems} />
-                <h1 className={styles.heroTitle}>שירותי מתח נמוך, אבטחה ותשתיות מתקדמות</h1>
-                <p className={styles.heroSubtitle}>
-                    אנחנו לא מוכרים ציוד. אנחנו מוכרים ארכיטקטורה של שקט נפשי - תכנון, התקנה ותחזוקה של מערכות מתח נמוך ברמה הגבוהה ביותר.
-                </p>
-            </Section>
+            <ServiceHero system="all" breadcrumbs={breadcrumbItems} title="שירותי מתח נמוך, אבטחה ותשתיות מתקדמות" subtitle="אנחנו לא מוכרים ציוד. אנחנו מוכרים ארכיטקטורה של שקט נפשי - תכנון, התקנה ותחזוקה של מערכות מתח נמוך ברמה הגבוהה ביותר." />
 
             <Section className={styles.servicesListSection}>
                 <div className={styles.container}>
                     <div className={styles.servicesGrid}>
-                        <div className={styles.serviceCard}>
+                        <div className={styles.serviceCard} data-tilt>
                             <h2>תשתיות תקשורת</h2>
                             <p>
                                 רשתות WiFi מקצועיות ברמת Enterprise עם נקודות גישה מפוזרות וניהול מרכזי.
@@ -42,7 +36,7 @@ export default function Services() {
                             </Link>
                         </div>
 
-                        <div className={styles.serviceCard}>
+                        <div className={styles.serviceCard} data-tilt>
                             <h2>מערכות אבטחה</h2>
                             <p>
                                 מצלמות עם אנליטיקה מבוססת AI לזיהוי אדם/רכב בזמן אמת וצמצום 99% מהתראות השווא.
@@ -54,7 +48,7 @@ export default function Services() {
                             </Link>
                         </div>
 
-                        <div className={styles.serviceCard}>
+                        <div className={styles.serviceCard} data-tilt>
                             <h2>ייעוץ ותכנון</h2>
                             <p>
                                 תכנון הנדסי מקצועי של כל מערכות המתח הנמוך לפני תחילת הבנייה.
@@ -66,7 +60,7 @@ export default function Services() {
                             </Link>
                         </div>
 
-                        <div className={styles.serviceCard}>
+                        <div className={styles.serviceCard} data-tilt>
                             <h2>בקרת כניסה</h2>
                             <p>
                                 פתרונות בקרת כניסה מתקדמים הכוללים זיהוי פנים, כרטיסי עובד חכמים, ואינטרקום וידאו HD.
@@ -78,7 +72,7 @@ export default function Services() {
                             </Link>
                         </div>
 
-                        <div className={styles.serviceCard}>
+                        <div className={styles.serviceCard} data-tilt>
                             <h2>אודיו ווידאו</h2>
                             <p>
                                 מערכות רמקולים נסתרים בתקרה ובקירות לחוויית שמע נקייה ללא ציוד גלוי.
@@ -90,7 +84,7 @@ export default function Services() {
                             </Link>
                         </div>
 
-                        <div className={styles.serviceCard}>
+                        <div className={styles.serviceCard} data-tilt>
                             <h2>סייבר ופרטיות</h2>
                             <p>
                                 הגנה על הרשת הביתית והעסקית מאיומי סייבר: הפרדת רשתות (VLAN), חומות אש מתקדמות,
@@ -102,7 +96,7 @@ export default function Services() {
                             </Link>
                         </div>
 
-                        <div className={styles.serviceCard}>
+                        <div className={styles.serviceCard} data-tilt>
                             <h2>פתרונות לעסקים</h2>
                             <p>
                                 מערכות לניהול רב-סניפי ממשק אחד: מצלמות, בקרת כניסה, ואזעקות מכל הסניפים.
@@ -111,7 +105,7 @@ export default function Services() {
                             </p>
                         </div>
 
-                        <div className={styles.serviceCard}>
+                        <div className={styles.serviceCard} data-tilt>
                             <h2>שירות ותחזוקה (SLA)</h2>
                             <p>
                                 הסכמי שירות מקיפים עם זמן תגובה מהיר וניטור פרואקטיבי של המערכות 24/7.

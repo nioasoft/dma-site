@@ -1,0 +1,207 @@
+.track {
+    position: relative;
+    height: 380vh;
+}
+
+.stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template:
+        'intro view' 2fr
+        'list view' 3fr / minmax(300px, 4fr) 8fr;
+    gap: var(--spacing-lg) var(--spacing-md);
+    max-width: 1400px;
+    height: 100vh;
+    height: 100svh;
+    margin: 0 auto;
+    padding: 130px var(--spacing-md) 90px;
+}
+
+.intro {
+    grid-area: intro;
+    align-self: end;
+}
+
+.title {
+    margin-bottom: var(--spacing-xs);
+    font-size: 2.6rem;
+    font-weight: 900;
+}
+
+.lead {
+    max-width: 34ch;
+    color: #d0d0d0;
+    font-size: 1.1rem;
+}
+
+.view {
+    position: relative;
+    grid-area: view;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.list {
+    grid-area: list;
+    list-style: none;
+}
+
+.item {
+    position: relative;
+    border-inline-start: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+/* The gold cable that fills beside the list as systems light up. */
+.item::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -2px;
+    width: 2px;
+    background: hsl(var(--color-primary));
+    box-shadow: 0 0 10px hsl(var(--color-primary) / 0.8);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.5s ease;
+}
+
+.item[data-active='true']::before,
+.item[data-passed='true']::before {
+    transform: scaleY(1);
+}
+
+.link {
+    display: block;
+    padding: 0.55rem 1.2rem;
+}
+
+.name {
+    color: #b9bfc6;
+    font-size: 1.25rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.item[data-passed='true'] .name {
+    color: #fff;
+}
+
+.item[data-active='true'] .name {
+    color: hsl(var(--color-primary));
+}
+
+.more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+}
+
+.item[data-active='true'] .more {
+    grid-template-rows: 1fr;
+}
+
+.note {
+    overflow: hidden;
+    max-width: 38ch;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.toggle {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+}
+
+@media (max-width: 860px) {
+    .track {
+        height: 340vh;
+    }
+
+    .stage {
+        grid-template:
+            'intro' auto
+            'view' minmax(150px, 1fr)
+            'list' auto / 1fr;
+        align-content: stretch;
+        gap: 0.5rem;
+        padding: 88px var(--spacing-sm) 4.75rem;
+    }
+
+    .title {
+        font-size: 1.7rem;
+    }
+
+    .lead {
+        font-size: 0.95rem;
+    }
+
+    /* Leaves room for the floating WhatsApp button. */
+    .list {
+        min-height: 19.5rem;
+        padding-inline-start: 0.25rem;
+    }
+
+    .link {
+        padding: 0.35rem 1rem;
+    }
+
+    .name {
+        font-size: 1.05rem;
+    }
+
+    .note {
+        font-size: 0.95rem;
+    }
+}
+
+/* Short phones: the picture and the list matter more than the lead line. */
+@media (max-width: 860px) and (max-height: 720px) {
+    .lead {
+        display: none;
+    }
+
+    .list {
+        min-height: 18rem;
+    }
+}
+
+/* Motion off: no scroll track, every system lit and every note open. */
+:global(html[data-motion='off']) .track {
+    height: auto;
+}
+
+:global(html[data-motion='off']) .stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+}
+
+:global(html[data-motion='off']) .view {
+    min-height: 300px;
+}
+
+:global(html[data-motion='off']) .more {
+    grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track {
+        height: auto;
+    }
+
+    .stage {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+    }
+
+    .view {
+        min-height: 300px;
+    }
+
+    .more {
+        grid-template-rows: 1fr;
+    }
+}
