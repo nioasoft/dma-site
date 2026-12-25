@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>DMA: תוכנית שדרוג האתר</title>
+<style>body{font:17px/1.7 system-ui,Arial;max-width:820px;margin:40px auto;padding:0 20px;color:#222}h1,h2{color:#8a6414}code{background:#f3efe6;padding:1px 5px;border-radius:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:start;vertical-align:top}</style></head><body>
+<h1>DMA: תוכנית שדרוג האתר</h1>
+<p>אושרה על ידי אסף ב-25.12.2026. ענף: <code dir="ltr">feat/site-upgrade-2026</code>.</p>
+<h2>מטרה</h2><p>לשדרג אבטחה, SEO, GEO, תוכן ותמונות בלי לשנות את אופי האתר ובלי לפגוע בדירוג הקיים.</p>
+<h2>גישות שנשקלו</h2><ul><li><b>שדרוג במקום (נבחר):</b> שומר על כתובות, כותרות וסמכות קיימת.</li><li>בנייה מחדש: סיכון לדירוג ושינוי אופי.</li><li>תוספת תוכן בלבד: משאירה את בעיות האבטחה והפרטיות.</li></ul>
+<h2>כללים מחייבים</h2><ul><li>אף כתובת קיימת לא נמחקת ולא משתנה. כותרות ה-title הקיימות נשמרות.</li><li>לוגו, צבעים וסגנון נשארים.</li><li>לא ממציאים נתונים, לקוחות, המלצות או הסמכות. נתונים קיימים שלא אומתו נשארים כמו שהם. "99% מהפורצים" מנוסח בלי מספר.</li><li>מאמר המחירים ממתין לאימות. תמונה של דוד משה לא מיוצרת ב-AI.</li><li>אין פרסום לאוויר בלי אישור.</li></ul>
+<h2>משימות ובדיקות</h2>
+<table><tr><th>משימה</th><th>קבצים</th><th>בדיקת קבלה</th></tr>
+<tr><td>1. רכיבים ואבטחה</td><td dir="ltr">package.json, next.config.ts</td><td>npm audit ללא ממצאים בייצור, build ו-lint עוברים, כותרות אבטחה בתגובה</td></tr>
+<tr><td>2. טופס</td><td dir="ltr">src/schemas/contact.ts, src/lib/contactEmail.ts, src/lib/rateLimit.ts, api/contact/route.ts</td><td>טסטים: קוד HTML מנוטרל, קלט ארוך או שגוי נדחה, שדה מלכודת נבלע, חסימה אחרי 5 פניות</td></tr>
+<tr><td>3. הסכמה ונגישות</td><td dir="ltr">src/lib/consent.ts, Analytics, CookieConsent, /accessibility, /privacy</td><td>אין פנייה לגוגל לפני הסכמה, וגם לא אחרי סירוב</td></tr>
+<tr><td>4. SEO/GEO ועיצוב</td><td dir="ltr">lib/seo.ts, sitemap.ts, llms.txt, דפים</td><td>השוואה אוטומטית: כל כתובת, title ו-canonical נשמרו</td></tr>
+<tr><td>5. תוכן</td><td dir="ltr">src/data/posts/*</td><td>8 מאמרים מורחבים, 3 חדשים, כל עובדה חיצונית עם מקור</td></tr>
+<tr><td>6. תמונות</td><td dir="ltr">public/</td><td>WebP, בלי אנשים אמיתיים ובלי טקסט</td></tr></table>
+<h2>נקודות סיכון לבדיקה</h2><ul><li>גולש שביטל הסכמה אחרי שאישר: העוגיות נמחקות.</li><li>שם או הודעה עם תווי HTML במייל.</li><li>גוף בקשה שאינו JSON: שגיאת 400 ולא 500.</li><li>דפדפן בלי localStorage או JavaScript: התוכן נראה.</li><li>מובייל צר: אין גלילה לרוחב.</li></ul>
+</body></html>

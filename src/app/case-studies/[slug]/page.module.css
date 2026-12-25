@@ -213,7 +213,7 @@
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.relatedServices h3 {
+.relatedServices h2 {
     color: #fff;
     margin-bottom: var(--spacing-sm);
     font-size: 1.1rem;
@@ -247,7 +247,7 @@
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.relatedCaseStudies h3 {
+.relatedCaseStudies h2 {
     color: #fff;
     margin-bottom: var(--spacing-md);
     font-size: 1.4rem;
@@ -289,7 +289,7 @@
     font-weight: 600;
 }
 
-.relatedContent h4 {
+.relatedContent h3 {
     color: #fff;
     font-size: 0.95rem;
     margin-top: 0.25rem;

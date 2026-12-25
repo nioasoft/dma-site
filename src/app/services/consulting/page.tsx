@@ -1,8 +1,12 @@
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import QuickAnswer from '@/components/QuickAnswer';
+import ServiceExtras from '@/components/ServiceExtras';
+import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
+import Image from 'next/image';
 import Link from 'next/link';
 import styles from '../service-page.module.css';
 
@@ -28,6 +32,17 @@ export default function Consulting() {
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>
+                    <QuickAnswer text={serviceContent.consulting.summary} />
+
+                    <Image
+                        src="/images/services/consulting/planning.webp"
+                        alt="תוכנית בית עם סימון תוואי כבלים צבעוני אל ארון התקשורת"
+                        width={1260}
+                        height={540}
+                        className={styles.sectionImage}
+                        priority
+                    />
+
                     <h2>למה תכנון מקצועי חיוני?</h2>
                     <p>
                         מערכות מתח נמוך דורשות תכנון מוקדם - הרבה לפני שמתחילים לבנות.
@@ -93,10 +108,12 @@ export default function Consulting() {
 
                     <div className={styles.guideLink}>
                         <p>רוצים לראות דוגמאות?</p>
-                        <Link href="/testimonials">
+                        <Link href="/case-studies">
                             ← צפו בפרויקטים שביצענו
                         </Link>
                     </div>
+
+                    <ServiceExtras content={serviceContent.consulting} />
                 </div>
             </Section>
         </main>

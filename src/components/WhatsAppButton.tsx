@@ -4,7 +4,7 @@ export default function WhatsAppButton() {
     return (
         <div className={styles.container} role="complementary" aria-label="יצירת קשר מהירה">
             <a
-                href="https://wa.me/972506883162?text=היי, אני מעוניין בייעוץ לגבי..."
+                href={`https://wa.me/972506883162?text=${encodeURIComponent('היי, אשמח לייעוץ לגבי ')}`}
                 className={styles.button}
                 target="_blank"
                 rel="noopener noreferrer"

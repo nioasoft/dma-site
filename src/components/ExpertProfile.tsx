@@ -1,5 +1,3 @@
-'use client';
-
 import Section from './Section';
 import styles from './ExpertProfile.module.css';
 import Image from 'next/image';
@@ -19,8 +17,8 @@ const ExpertProfile = () => {
                 <div className={styles.imageColumn}>
                     <div className={styles.imageWrapper}>
                         <Image
-                            src="/hero-bg.webp"
-                            alt="דוד משה אביטבול - מייסד DMA, מומחה לבית חכם ואבטחה עם 15 שנות ניסיון"
+                            src="/expert-cabling.webp"
+                            alt="ידיים של טכנאי מחברות כבל רשת לפאנל בארון תקשורת"
                             fill
                             sizes="(max-width: 768px) 100vw, 50vw"
                             className={styles.image}

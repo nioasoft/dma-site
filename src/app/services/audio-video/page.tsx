@@ -1,6 +1,9 @@
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import QuickAnswer from '@/components/QuickAnswer';
+import ServiceExtras from '@/components/ServiceExtras';
+import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
 import Link from 'next/link';
@@ -29,6 +32,8 @@ export default function AudioVideo() {
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>
+                    <QuickAnswer text={serviceContent.audioVideo.summary} />
+
                     <Image
                         src="/images/services/audio-video/ceiling-speakers.webp"
                         alt="רמקולי תקרה נסתרים בסלון יוקרתי"
@@ -125,6 +130,8 @@ export default function AudioVideo() {
                         <li>התקנה נקייה ובלתי נראית</li>
                         <li>כיול סאונד מקצועי בסיום</li>
                     </ul>
+
+                    <ServiceExtras content={serviceContent.audioVideo} />
 
                     <div style={{ marginTop: '3rem', textAlign: 'center' }}>
                         <Link href="/contact" style={{

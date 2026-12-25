@@ -1,5 +1,6 @@
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import QuickAnswer from '@/components/QuickAnswer';
 import Link from 'next/link';
 import { createPageMetadata } from '@/lib/seo';
 import styles from './page.module.css';
@@ -31,6 +32,7 @@ export default function KnxVsControl4() {
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>
+                    <QuickAnswer text="KNX הוא תקן פתוח שמתאים לבנייה חדשה ולמי שרוצה מערכת שתחזיק עשרות שנים בלי תלות ביצרן אחד. Control4 נוחה יותר לתפעול וחזקה באודיו, וידאו ומסכים, אבל תלויה ביצרן ובמתקין מורשה. אפשר גם לשלב: KNX לתאורה ותריסים, ו-Control4 כממשק." />
                     <div className={styles.intro}>
                         <p>
                             בחירת מערכת בית חכם היא החלטה משמעותית שתשפיע על חיי היומיום שלכם לשנים רבות.
@@ -200,7 +202,8 @@ export default function KnxVsControl4() {
                         <h2>לא בטוחים מה מתאים לכם?</h2>
                         <p>
                             צוות DMA ישמח לבחון את הצרכים שלכם ולהמליץ על הפתרון האופטימלי.
-                            פגישת הייעוץ הראשונית היא ללא עלות.
+                            פגישת הייעוץ הראשונית היא ללא עלות. הנה גם{' '}
+                            <Link href="/blog/low-voltage-cost-israel">טווחי מחירים משוערים</Link>.
                         </p>
                         <Link href="/contact" className={styles.ctaButton}>
                             תיאום פגישת ייעוץ

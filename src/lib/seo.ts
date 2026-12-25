@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { FaqItem } from '@/data/posts/types';
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.dma247.net';
 export const SITE_NAME = 'DMA - Intelligence in Infrastructure';
@@ -28,14 +29,24 @@ export function canonicalUrl(path = '/'): string {
  */
 const OG_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
     '/og-image.png': { width: 1200, height: 630 },
+    '/blog-shell-checklist.webp': { width: 1200, height: 800 },
+    '/blog-low-voltage-cost.webp': { width: 1200, height: 800 },
+    '/blog-wifi7.webp': { width: 1200, height: 800 },
+    '/blog-camera-privacy.webp': { width: 1200, height: 800 },
+    '/blog-factory-monitoring.webp': { width: 1200, height: 800 },
+    '/blog-wifi-mamad.webp': { width: 1200, height: 800 },
+    '/images/services/consulting/planning.webp': { width: 1584, height: 680 },
 };
+
+const SERVICE_IMAGE_DIMENSIONS = { width: 1584, height: 672 };
 
 const SQUARE_OG_FALLBACK = { width: 1024, height: 1024 };
 
-function ogImageDimensions(image: string): { width: number; height: number } | undefined {
+export function ogImageDimensions(image: string): { width: number; height: number } | undefined {
     if (OG_IMAGE_DIMENSIONS[image]) return OG_IMAGE_DIMENSIONS[image];
-    // ponytail: every other OG asset in /public is a 1024x1024 .webp.
-    // Replace this branch with a real entry above if a non-square one is added.
+    if (image.startsWith('/images/services/')) return SERVICE_IMAGE_DIMENSIONS;
+    // Every other OG asset in /public is a 1024x1024 .webp; tests/content.test.ts
+    // checks the declared size of each used image against the real file.
     return image.endsWith('.webp') ? SQUARE_OG_FALLBACK : undefined;
 }
 
@@ -106,6 +117,17 @@ export function createPageMetadata({
     };
 }
 
+export const FOUNDER_NAME = 'דוד משה אביטבול';
+
+const founderSchema = {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/about#founder`,
+    name: FOUNDER_NAME,
+    jobTitle: 'מייסד ומנכ"ל DMA',
+    url: canonicalUrl('/about'),
+    worksFor: { '@id': `${SITE_URL}/#organization` },
+};
+
 export const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -117,10 +139,7 @@ export const organizationSchema = {
     image: absoluteUrl('/og-image.png'),
     email: 'moshe@dma247.net',
     telephone: '+972506883162',
-    founder: {
-        '@type': 'Person',
-        name: 'דוד משה אביטבול',
-    },
+    founder: founderSchema,
     sameAs: [
         'https://br7news.co.il/s/6j5',
         'https://build-in.net/dma/',
@@ -243,6 +262,19 @@ export function createServiceSchema({
     };
 }
 
+export function createFaqSchema(items: FaqItem[]) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        inLanguage: 'he-IL',
+        mainEntity: items.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+    };
+}
+
 export function createArticleSchema({
     title,
     description,
@@ -272,11 +304,7 @@ export function createArticleSchema({
         headline: title,
         description,
         image: absoluteUrl(image),
-        author: {
-            '@type': 'Person',
-            name: author,
-            url: canonicalUrl('/about'),
-        },
+        author: author === FOUNDER_NAME ? founderSchema : { '@type': 'Person', name: author },
         publisher: {
             '@id': `${SITE_URL}/#organization`,
         },

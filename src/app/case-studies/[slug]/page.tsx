@@ -211,7 +211,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     </div>
 
                     <div className={styles.relatedServices}>
-                        <h3>שירותים קשורים:</h3>
+                        <h2>שירותים קשורים:</h2>
                         <div className={styles.relatedLinks}>
                             {caseStudy.relatedServices.map((service, index) => (
                                 <Link key={index} href={service.url} className={styles.relatedLink}>
@@ -224,7 +224,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
                 {relatedCaseStudies.length > 0 && (
                     <div className={styles.relatedCaseStudies}>
-                        <h3>פרויקטים נוספים שיעניינו אתכם</h3>
+                        <h2>פרויקטים נוספים שיעניינו אתכם</h2>
                         <div className={styles.relatedGrid}>
                             {relatedCaseStudies.map(related => (
                                 <Link key={related.slug} href={`/case-studies/${related.slug}`} className={styles.relatedCard}>
@@ -237,7 +237,7 @@ export default async function CaseStudyPage({ params }: Props) {
                                     />
                                     <div className={styles.relatedContent}>
                                         <span className={styles.relatedLocation}>{related.location}</span>
-                                        <h4>{related.title}</h4>
+                                        <h3>{related.title}</h3>
                                     </div>
                                 </Link>
                             ))}

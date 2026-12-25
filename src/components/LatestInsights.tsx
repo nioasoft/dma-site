@@ -1,5 +1,3 @@
-'use client';
-
 import Section from './Section';
 import styles from './LatestInsights.module.css';
 import { blogPosts } from '@/data/blogPosts';
@@ -22,7 +20,7 @@ const LatestInsights = () => {
                         <div className={styles.imageWrapper}>
                             <Image
                                 src={post.image}
-                                alt={`${post.title} - מאמר בנושא ${post.category} מאת DMA`}
+                                alt={post.imageAlt ?? `${post.title} - מאמר בנושא ${post.category} מאת DMA`}
                                 fill
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
                                 className={styles.image}

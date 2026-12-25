@@ -57,6 +57,16 @@
     position: relative;
 }
 
+.cardTitleEn {
+    display: block;
+    margin-top: 4px;
+    color: #b8b8b8;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-align: end; /* dir="ltr" element: end is the right side */
+}
+
 .description {
     color: #e0e0e0;
     line-height: 1.6;

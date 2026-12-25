@@ -129,7 +129,7 @@
     transform: translateY(-5px);
 }
 
-.serviceCard h3 {
+.serviceCard h2 {
     font-size: 1.5rem;
     margin-bottom: var(--spacing-sm);
     color: var(--color-text);

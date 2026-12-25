@@ -1,6 +1,9 @@
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
+import QuickAnswer from '@/components/QuickAnswer';
+import ServiceExtras from '@/components/ServiceExtras';
+import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
 import Link from 'next/link';
@@ -29,6 +32,8 @@ export default function AccessControl() {
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>
+                    <QuickAnswer text={serviceContent.accessControl.summary} />
+
                     <Image
                         src="/images/services/access-control/facial-recognition.webp"
                         alt="מערכת זיהוי פנים בכניסה לבית"
@@ -118,6 +123,8 @@ export default function AccessControl() {
                         <li>הדרכה מקיפה לשימוש יומיומי</li>
                         <li>תמיכה טכנית ושירות מהיר</li>
                     </ul>
+
+                    <ServiceExtras content={serviceContent.accessControl} />
 
                     <div style={{ marginTop: '3rem', textAlign: 'center' }}>
                         <Link href="/contact" style={{

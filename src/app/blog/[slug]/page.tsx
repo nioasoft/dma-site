@@ -1,7 +1,10 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { blogPosts } from '@/data/blogPosts';
+import { blogPosts, getRelatedPosts } from '@/data/blogPosts';
+import FaqList from '@/components/FaqList';
+import QuickAnswer from '@/components/QuickAnswer';
+import { formatHebrewDate } from '@/lib/dates';
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import styles from './page.module.css';
@@ -41,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             ...baseMetadata.openGraph,
             type: 'article',
             publishedTime: post.date,
+            modifiedTime: post.updated ?? post.date,
             authors: [post.author],
             tags: post.tags,
         },
@@ -68,6 +72,7 @@ export default async function BlogPost({ params }: Props) {
         image: post.image,
         author: post.author,
         datePublished: post.date,
+        dateModified: post.updated,
         keywords: post.tags,
         articleSection: post.category,
     });
@@ -90,7 +95,15 @@ export default async function BlogPost({ params }: Props) {
                     <span className={styles.category}>{post.category}</span>
                     <h1 className={styles.title}>{post.title}</h1>
                     <div className={styles.meta}>
-                        <span>{post.date}</span>
+                        <time dateTime={post.date}>{formatHebrewDate(post.date)}</time>
+                        {post.updated && (
+                            <>
+                                <span className={styles.separator}>•</span>
+                                <span>
+                                    עודכן ב-<time dateTime={post.updated}>{formatHebrewDate(post.updated)}</time>
+                                </span>
+                            </>
+                        )}
                         <span className={styles.separator}>•</span>
                         <span>{post.author}</span>
                     </div>
@@ -101,7 +114,7 @@ export default async function BlogPost({ params }: Props) {
                 <div className={styles.imageWrapper}>
                     <Image
                         src={post.image}
-                        alt={`${post.title} - תמונה ראשית למאמר בנושא ${post.category}`}
+                        alt={post.imageAlt ?? `${post.title} - תמונה ראשית למאמר בנושא ${post.category}`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
                         className={styles.image}
@@ -109,10 +122,14 @@ export default async function BlogPost({ params }: Props) {
                     />
                 </div>
 
+                <QuickAnswer text={post.summary} />
+
                 <div
                     className={styles.content}
                     dangerouslySetInnerHTML={{ __html: post.content }}
                 />
+
+                {post.faq && <FaqList items={post.faq} title="שאלות שחוזרות" />}
 
                 <div className={styles.tags}>
                     {post.tags.map(tag => (
@@ -122,7 +139,7 @@ export default async function BlogPost({ params }: Props) {
 
                 {post.relatedServices && (
                     <div className={styles.relatedServices}>
-                        <h3>שירותים קשורים:</h3>
+                        <h2>שירותים קשורים:</h2>
                         <div className={styles.relatedLinks}>
                             {post.relatedServices.map((service, index) => (
                                 <Link key={index} href={service.url} className={styles.relatedLink}>
@@ -134,12 +151,9 @@ export default async function BlogPost({ params }: Props) {
                 )}
 
                 <div className={styles.relatedPosts}>
-                    <h3>מאמרים נוספים שיעניינו אתכם</h3>
+                    <h2>מאמרים נוספים שיעניינו אתכם</h2>
                     <div className={styles.relatedPostsGrid}>
-                        {blogPosts
-                            .filter(p => p.slug !== post.slug && (p.category === post.category || p.tags.some(t => post.tags.includes(t))))
-                            .slice(0, 3)
-                            .map(relatedPost => (
+                        {getRelatedPosts(post).map(relatedPost => (
                                 <Link key={relatedPost.slug} href={`/blog/${relatedPost.slug}`} className={styles.relatedPostCard}>
                                     <Image
                                         src={relatedPost.image}
@@ -150,7 +164,7 @@ export default async function BlogPost({ params }: Props) {
                                     />
                                     <div className={styles.relatedPostContent}>
                                         <span className={styles.relatedPostCategory}>{relatedPost.category}</span>
-                                        <h4>{relatedPost.title}</h4>
+                                        <h3>{relatedPost.title}</h3>
                                     </div>
                                 </Link>
                             ))}

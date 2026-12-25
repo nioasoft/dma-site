@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Heebo, Assistant } from "next/font/google";
-import Script from "next/script";
 import {
   DEFAULT_OG_IMAGE,
   SITE_NAME,
@@ -62,6 +61,7 @@ export const metadata: Metadata = {
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Analytics from "@/components/Analytics";
 
 // Lazy load non-critical components
 const FloatingBanner = dynamic(() => import("@/components/FloatingBanner"));
@@ -101,19 +101,6 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
         ))}
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-FG84EER9D8"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-FG84EER9D8');
-          `}
-        </Script>
       </head>
       <body className={`${heebo.variable} ${assistant.variable}`}>
         <a href="#main-content" className="skip-link">
@@ -125,8 +112,9 @@ export default function RootLayout({
           {children}
         </div>
         <WhatsAppButton />
-        <CookieConsent />
         <Footer />
+        <CookieConsent />
+        <Analytics />
       </body>
     </html>
   );

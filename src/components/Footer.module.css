@@ -40,6 +40,27 @@
     max-width: 300px;
 }
 
+.address {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    font-style: normal;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+}
+
+.address a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.address a:hover,
+.address a:focus-visible {
+    color: var(--color-text);
+    text-decoration: underline;
+}
+
 .linksColumn {
     display: flex;
     flex-direction: column;
@@ -129,7 +150,8 @@
         gap: var(--spacing-lg);
     }
 
-    .brand {
+    .brand,
+    .address {
         align-items: center;
     }
 

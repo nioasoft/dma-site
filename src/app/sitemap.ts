@@ -1,136 +1,54 @@
 import { blogPosts } from '@/data/blogPosts';
 import { caseStudies } from '@/data/caseStudies';
-import { SITE_URL } from '@/lib/seo';
-import { MetadataRoute } from 'next';
+import { canonicalUrl } from '@/lib/seo';
+import type { MetadataRoute } from 'next';
+
+type ChangeFrequency = MetadataRoute.Sitemap[number]['changeFrequency'];
+type StaticPage = [path: string, lastModified: string, changeFrequency: ChangeFrequency, priority: number];
+
+// lastModified is bumped by hand, and only when the page content really changes.
+// Pages marked noindex (privacy, terms) are left out on purpose.
+const STATIC_PAGES: StaticPage[] = [
+    ['/', '2026-12-25', 'weekly', 1],
+    ['/about', '2026-06-24', 'monthly', 0.8],
+    ['/services', '2026-06-24', 'monthly', 0.9],
+    ['/services/consulting', '2026-12-25', 'monthly', 0.85],
+    ['/services/security', '2026-12-25', 'monthly', 0.85],
+    ['/services/networking', '2026-12-25', 'monthly', 0.85],
+    ['/services/access-control', '2026-12-25', 'monthly', 0.85],
+    ['/services/audio-video', '2026-12-25', 'monthly', 0.85],
+    ['/services/cyber', '2026-12-25', 'monthly', 0.85],
+    ['/blog', '2026-12-25', 'weekly', 0.8],
+    ['/testimonials', '2026-06-24', 'monthly', 0.7],
+    ['/case-studies', '2026-06-24', 'monthly', 0.85],
+    ['/contact', '2026-12-25', 'yearly', 0.6],
+    ['/faq', '2026-12-25', 'monthly', 0.6],
+    ['/process', '2026-06-24', 'monthly', 0.6],
+    ['/guides/knx-vs-control4', '2026-06-24', 'monthly', 0.8],
+    ['/accessibility', '2026-12-25', 'yearly', 0.3],
+];
+
+const CASE_STUDIES_UPDATED = '2026-06-24';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = SITE_URL;
-    const siteLastModified = new Date('2026-06-24');
-
-    const blogUrls = blogPosts.map((post) => ({
-        url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: new Date(post.date),
+    const staticEntries = STATIC_PAGES.map(([path, lastModified, changeFrequency, priority]) => ({
+        url: canonicalUrl(path),
+        lastModified: new Date(lastModified),
+        changeFrequency,
+        priority,
+    }));
+    const blogEntries = blogPosts.map((post) => ({
+        url: canonicalUrl(`/blog/${post.slug}`),
+        lastModified: new Date(post.updated ?? post.date),
         changeFrequency: 'monthly' as const,
         priority: 0.7,
     }));
-
-    const caseStudyUrls = caseStudies.map((study) => ({
-        url: `${baseUrl}/case-studies/${study.slug}`,
-        lastModified: siteLastModified,
+    const caseStudyEntries = caseStudies.map((study) => ({
+        url: canonicalUrl(`/case-studies/${study.slug}`),
+        lastModified: new Date(CASE_STUDIES_UPDATED),
         changeFrequency: 'monthly' as const,
         priority: 0.75,
     }));
 
-    return [
-        {
-            url: baseUrl,
-            lastModified: siteLastModified,
-            changeFrequency: 'weekly',
-            priority: 1,
-        },
-        {
-            url: `${baseUrl}/about`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/services`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.9,
-        },
-        {
-            url: `${baseUrl}/services/consulting`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.85,
-        },
-        {
-            url: `${baseUrl}/services/security`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.85,
-        },
-        {
-            url: `${baseUrl}/services/networking`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.85,
-        },
-        {
-            url: `${baseUrl}/services/access-control`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.85,
-        },
-        {
-            url: `${baseUrl}/services/audio-video`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.85,
-        },
-        {
-            url: `${baseUrl}/services/cyber`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.85,
-        },
-        {
-            url: `${baseUrl}/blog`,
-            lastModified: siteLastModified,
-            changeFrequency: 'weekly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/testimonials`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${baseUrl}/case-studies`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.85,
-        },
-        {
-            url: `${baseUrl}/contact`,
-            lastModified: siteLastModified,
-            changeFrequency: 'yearly',
-            priority: 0.6,
-        },
-        {
-            url: `${baseUrl}/faq`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.6,
-        },
-        {
-            url: `${baseUrl}/process`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.6,
-        },
-        {
-            url: `${baseUrl}/privacy`,
-            lastModified: siteLastModified,
-            changeFrequency: 'yearly',
-            priority: 0.3,
-        },
-        {
-            url: `${baseUrl}/terms`,
-            lastModified: siteLastModified,
-            changeFrequency: 'yearly',
-            priority: 0.3,
-        },
-        {
-            url: `${baseUrl}/guides/knx-vs-control4`,
-            lastModified: siteLastModified,
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        ...blogUrls,
-        ...caseStudyUrls,
-    ];
+    return [...staticEntries, ...blogEntries, ...caseStudyEntries];
 }

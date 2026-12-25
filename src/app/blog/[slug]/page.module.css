@@ -48,8 +48,8 @@
     max-width: 900px;
     margin: 0 auto;
     padding: 0 var(--spacing-md) var(--spacing-lg);
-    margin-top: -100px;
-    /* Increased negative margin to pull image up */
+    /* Pulls the image over the hero; must stay below the hero's 80px bottom padding. */
+    margin-top: -56px;
     position: relative;
     z-index: 10;
 }
@@ -86,6 +86,45 @@
     margin-bottom: var(--spacing-sm);
 }
 
+.content h3 {
+    margin-top: var(--spacing-md);
+    margin-bottom: 0.4rem;
+    color: #fff;
+    font-size: 1.25rem;
+}
+
+.content ul,
+.content ol {
+    margin-bottom: var(--spacing-sm);
+    padding-inline-start: 1.5rem;
+}
+
+.content li {
+    margin-bottom: 0.5rem;
+}
+
+.content a {
+    color: hsl(var(--color-primary));
+    text-decoration: underline;
+}
+
+.content table {
+    width: 100%;
+    margin-block: var(--spacing-sm) var(--spacing-md);
+    border-collapse: collapse;
+}
+
+.content th,
+.content td {
+    padding: 0.7rem 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: start;
+}
+
+.content th {
+    color: hsl(var(--color-primary));
+}
+
 .tags {
     display: flex;
     gap: 0.5rem;
@@ -109,7 +148,7 @@
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.relatedServices h3 {
+.relatedServices h2 {
     color: #fff;
     margin-bottom: var(--spacing-sm);
     font-size: 1.1rem;
@@ -140,7 +179,7 @@
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.relatedPosts h3 {
+.relatedPosts h2 {
     color: #fff;
     margin-bottom: var(--spacing-md);
     font-size: 1.3rem;
@@ -184,7 +223,7 @@
     font-weight: 600;
 }
 
-.relatedPostContent h4 {
+.relatedPosts .relatedPostContent h3 {
     color: #fff;
     font-size: 0.95rem;
     margin-top: 0.25rem;
@@ -243,5 +282,12 @@
 
     .hero {
         min-height: 40vh !important;
+    }
+}
+
+/* Keeps the breadcrumb and title clear of the fixed header (138px tall on desktop). */
+@media (min-width: 769px) {
+    .hero {
+        padding-top: 150px;
     }
 }
