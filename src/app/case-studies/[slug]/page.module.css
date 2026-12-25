@@ -6,7 +6,7 @@
 .hero {
     padding: var(--spacing-md) 0;
     text-align: center;
-    background: linear-gradient(to bottom, #000, var(--color-background));
+    background: linear-gradient(to bottom, #000, hsl(var(--color-background)));
     min-height: 45vh !important;
     display: flex;
     align-items: center;

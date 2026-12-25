@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import PillarCard from '@/components/PillarCard';
 import Process from '@/components/Process';
+import HeroBackdrop from '@/components/HeroBackdrop';
+import HouseTour from '@/components/house/HouseTour';
 import ExpertProfile from '@/components/ExpertProfile';
 import LatestInsights from '@/components/LatestInsights';
 import { createPageMetadata } from '@/lib/seo';
@@ -41,7 +43,7 @@ export default function Home() {
     return (
         <main className={styles.main}>
             {/* Hero Section */}
-            <Section variant="hero" className={styles.hero} id="hero">
+            <Section variant="hero" className={styles.hero} id="hero" backdrop={<HeroBackdrop />}>
                 <div className={styles.heroContent}>
                     <h1 className={styles.heroTitle}>
                         <Image
@@ -69,19 +71,21 @@ export default function Home() {
                 </div>
             </Section>
 
+            <HouseTour />
+
             {/* UVP Section */}
             <Section id="vision">
                 <h2 className={styles.sectionTitle}>מה אנחנו מציעים</h2>
                 <div className={styles.uvpGrid}>
-                    <div className={styles.uvpCard}>
+                    <div className={styles.uvpCard} data-tilt>
                         <h3>אבטחה <span className={styles.titleEn} lang="en" dir="ltr">Security</span></h3>
                         <p>מערכות אבטחה היקפיות עם אנליטיקה מתקדמת לזיהוי איומים בזמן אמת.</p>
                     </div>
-                    <div className={styles.uvpCard}>
+                    <div className={styles.uvpCard} data-tilt>
                         <h3>תקשורת <span className={styles.titleEn} lang="en" dir="ltr">Communication</span></h3>
                         <p>תשתיות תקשורת ו-WiFi ברמת Enterprise לכיסוי מושלם ומהירות מקסימלית.</p>
                     </div>
-                    <div className={styles.uvpCard}>
+                    <div className={styles.uvpCard} data-tilt>
                         <h3>אינטגרציה <span className={styles.titleEn} lang="en" dir="ltr">Integration</span></h3>
                         <p>אינטגרציה מלאה של כל המערכות לממשק שליטה אחד פשוט ואינטואיטיבי.</p>
                     </div>
@@ -129,21 +133,21 @@ export default function Home() {
             <Section id="testimonials">
                 <h2 className={styles.sectionTitle}>סיפורי לקוחות</h2>
                 <div className={styles.testimonialsGrid}>
-                    <div className={styles.testimonialCard}>
+                    <div className={styles.testimonialCard} data-tilt>
                         <p className={styles.quote}>"דוד הגיע, לא ניסה למכור לי ציוד, אלא בנה לי 'חגורת הגנה'. הפורץ ברח מייד."</p>
                         <div className={styles.author}>
                             <strong>יורם א.</strong>
                             <span>מושב בצרה</span>
                         </div>
                     </div>
-                    <div className={styles.testimonialCard}>
+                    <div className={styles.testimonialCard} data-tilt>
                         <p className={styles.quote}>"הם היחידים שאני מרשה להם לקדוח בפרויקטים שלי. רמת גימור שלא רואים בארץ."</p>
                         <div className={styles.author}>
                             <strong>גלית ו.</strong>
                             <span>אדריכלית</span>
                         </div>
                     </div>
-                    <div className={styles.testimonialCard}>
+                    <div className={styles.testimonialCard} data-tilt>
                         <p className={styles.quote}>"מאז ההתקנה – אפס תקלות. רוחב פס מלא בכל חדר, גם בממ\"ד וגם בבריכה."</p>
                         <div className={styles.author}>
                             <strong>עמית ר.</strong>
@@ -162,6 +166,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.pressCard}
+                        data-tilt
                     >
                         <span className={styles.pressSource}>חדשות באר שבע והנגב</span>
                         <h3 className={styles.pressHeadline}>שילמתם מיליונים על הבית. אז למה אי אפשר לדבר בטלפון בממ"ד?</h3>
@@ -173,6 +178,7 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.pressCard}
+                        data-tilt
                     >
                         <span className={styles.pressSource}>בילדאין · פורטל הבנייה</span>
                         <h3 className={styles.pressHeadline}>התשתית שאי אפשר להוסיף אחר כך: מתח נמוך בזמן הבנייה</h3>

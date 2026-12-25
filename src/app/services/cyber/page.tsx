@@ -1,8 +1,8 @@
 import Section from '@/components/Section';
-import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import QuickAnswer from '@/components/QuickAnswer';
 import ServiceExtras from '@/components/ServiceExtras';
+import ServiceHero from '@/components/ServiceHero';
 import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
@@ -22,13 +22,12 @@ export default function Cyber() {
     return (
         <main>
             <JsonLd data={createServiceSchema(servicesSeo.cyber)} />
-            <Section variant="hero" className={styles.hero}>
-                <Breadcrumbs items={breadcrumbItems} />
-                <h1 className={styles.heroTitle}>סייבר ופרטיות - הגנה על הרשת שלכם</h1>
-                <p className={styles.heroSubtitle}>
-                    בעידן של מצלמות מחוברות ובתים חכמים, אבטחת הרשת היא לא מותרות - היא הכרח.
-                </p>
-            </Section>
+            <ServiceHero
+                system="cyber"
+                breadcrumbs={breadcrumbItems}
+                title="סייבר ופרטיות - הגנה על הרשת שלכם"
+                subtitle="בעידן של מצלמות מחוברות ובתים חכמים, אבטחת הרשת היא לא מותרות - היא הכרח."
+            />
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>

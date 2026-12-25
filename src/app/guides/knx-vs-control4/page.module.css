@@ -5,7 +5,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: linear-gradient(to bottom, #000, var(--color-background));
+    background: linear-gradient(to bottom, #000, hsl(var(--color-background)));
     padding-top: 100px;
 }
 

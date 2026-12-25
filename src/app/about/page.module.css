@@ -72,7 +72,7 @@
 .sectionTitle {
   font-size: 2.5rem;
   margin-bottom: var(--spacing-md);
-  color: var(--color-primary);
+  color: hsl(var(--color-primary));
 }
 
 .statsGrid {
@@ -93,7 +93,7 @@
 .statNumber {
   font-size: 2.5rem;
   font-weight: 900;
-  color: var(--color-primary);
+  color: hsl(var(--color-primary));
   line-height: 1;
 }
 
@@ -110,7 +110,7 @@
 
 .partnersGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
   gap: var(--spacing-sm);
 }
 

@@ -1,3 +1,4 @@
+import CountUp from '@/components/CountUp';
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import PillarCard from '@/components/PillarCard';
@@ -92,15 +93,15 @@ export default function About() {
           <h2 className={styles.sectionTitle}>DMA במספרים</h2>
           <div className={styles.statsGrid}>
             <div className={styles.statItem}>
-              <span className={styles.statNumber}>15+</span>
+              <span className={styles.statNumber}><CountUp value="15+" /></span>
               <span className={styles.statLabel}>שנות ניסיון</span>
             </div>
             <div className={styles.statItem}>
-              <span className={styles.statNumber}>500+</span>
+              <span className={styles.statNumber}><CountUp value="500+" /></span>
               <span className={styles.statLabel}>פרויקטים שהושלמו</span>
             </div>
             <div className={styles.statItem}>
-              <span className={styles.statNumber}>200+</span>
+              <span className={styles.statNumber}><CountUp value="200+" /></span>
               <span className={styles.statLabel}>בתים פרטיים</span>
             </div>
             <div className={styles.statItem}>

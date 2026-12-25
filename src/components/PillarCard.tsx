@@ -10,7 +10,7 @@ interface PillarCardProps {
 
 const PillarCard: React.FC<PillarCardProps> = ({ number, title, titleEn, description }) => {
     return (
-        <div className={styles.card}>
+        <div className={styles.card} data-tilt>
             <div className={styles.header}>
                 <span className={styles.number}>{number}</span>
                 <h3 className={styles.title}>

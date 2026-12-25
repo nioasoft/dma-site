@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { blogPosts, getRelatedPosts } from '@/data/blogPosts';
 import FaqList from '@/components/FaqList';
 import QuickAnswer from '@/components/QuickAnswer';
+import { readingMinutes, withHeadingIds } from '@/lib/article';
 import { formatHebrewDate } from '@/lib/dates';
 import Section from '@/components/Section';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -65,6 +66,8 @@ export default async function BlogPost({ params }: Props) {
         notFound();
     }
 
+    const { html, headings } = withHeadingIds(post.content);
+
     const articleSchema = createArticleSchema({
         title: post.title,
         description: post.excerpt,
@@ -85,6 +88,7 @@ export default async function BlogPost({ params }: Props) {
 
     return (
         <main className={styles.container}>
+            <div className={styles.progress} aria-hidden="true" />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -106,6 +110,8 @@ export default async function BlogPost({ params }: Props) {
                         )}
                         <span className={styles.separator}>•</span>
                         <span>{post.author}</span>
+                        <span className={styles.separator}>•</span>
+                        <span>{readingMinutes(post.content)} דקות קריאה</span>
                     </div>
                 </div>
             </Section>
@@ -124,9 +130,20 @@ export default async function BlogPost({ params }: Props) {
 
                 <QuickAnswer text={post.summary} />
 
+                {headings.length > 2 && (
+                    <nav className={styles.toc} aria-label="תוכן המאמר">
+                        <strong>במאמר הזה</strong>
+                        <ul>
+                            {headings.map((heading) => (
+                                <li key={heading.id}><a href={`#${heading.id}`}>{heading.text}</a></li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
+
                 <div
                     className={styles.content}
-                    dangerouslySetInnerHTML={{ __html: post.content }}
+                    dangerouslySetInnerHTML={{ __html: html }}
                 />
 
                 {post.faq && <FaqList items={post.faq} title="שאלות שחוזרות" />}
@@ -154,7 +171,7 @@ export default async function BlogPost({ params }: Props) {
                     <h2>מאמרים נוספים שיעניינו אתכם</h2>
                     <div className={styles.relatedPostsGrid}>
                         {getRelatedPosts(post).map(relatedPost => (
-                                <Link key={relatedPost.slug} href={`/blog/${relatedPost.slug}`} className={styles.relatedPostCard}>
+                                <Link key={relatedPost.slug} href={`/blog/${relatedPost.slug}`} className={styles.relatedPostCard} data-tilt>
                                     <Image
                                         src={relatedPost.image}
                                         alt={`${relatedPost.title} - מאמר קשור בנושא ${relatedPost.category}`}

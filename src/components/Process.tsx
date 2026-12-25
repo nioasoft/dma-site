@@ -39,7 +39,7 @@ const Process = () => {
 
             <div className={styles.grid}>
                 {steps.map((step, index) => (
-                    <div key={index} className={styles.card}>
+                    <div key={index} className={styles.card} data-tilt>
                         <span className={styles.number}>{step.number}</span>
                         <h3 className={styles.cardTitle}>
                             {step.title}

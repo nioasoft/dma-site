@@ -27,9 +27,9 @@ export default function Testimonials() {
             </Section>
 
             <Section id="private">
-                <h2 className={styles.categoryTitle}>Private & Luxury Estates</h2>
+                <h2 className={styles.categoryTitle}>בתים פרטיים ואחוזות</h2>
                 <div className={styles.grid}>
-                    <div className={styles.card}>
+                    <div className={styles.card} data-tilt>
                         <div className={styles.cardHeader}>
                             <span className={styles.role}>בעל נחלה במושב בשרון</span>
                             <span className={styles.location}>בצרה</span>
@@ -40,7 +40,7 @@ export default function Testimonials() {
                         <div className={styles.author}>- יורם א.</div>
                     </div>
 
-                    <div className={styles.card}>
+                    <div className={styles.card} data-tilt>
                         <div className={styles.cardHeader}>
                             <span className={styles.role}>אדריכלות ועיצוב פנים</span>
                             <span className={styles.location}>סביון</span>
@@ -51,7 +51,7 @@ export default function Testimonials() {
                         <div className={styles.author}>- גלית ו.</div>
                     </div>
 
-                    <div className={styles.card}>
+                    <div className={styles.card} data-tilt>
                         <div className={styles.cardHeader}>
                             <span className={styles.role}>הייטק / Home Office</span>
                             <span className={styles.location}>הרצליה פיתוח</span>
@@ -65,9 +65,9 @@ export default function Testimonials() {
             </Section>
 
             <Section variant="dark" id="business">
-                <h2 className={styles.categoryTitle}>Business & Enterprise</h2>
+                <h2 className={styles.categoryTitle}>עסקים וארגונים</h2>
                 <div className={styles.grid}>
-                    <div className={styles.card}>
+                    <div className={styles.card} data-tilt>
                         <div className={styles.cardHeader}>
                             <span className={styles.role}>מנהל תפעול</span>
                             <span className={styles.location}>עמק שרה</span>
@@ -78,7 +78,7 @@ export default function Testimonials() {
                         <div className={styles.author}>- דוד כ.</div>
                     </div>
 
-                    <div className={styles.card}>
+                    <div className={styles.card} data-tilt>
                         <div className={styles.cardHeader}>
                             <span className={styles.role}>רשת מרפאות אסתטיקה</span>
                             <span className={styles.location}>פריסה ארצית</span>

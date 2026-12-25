@@ -1,0 +1,16 @@
+.canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+}
+
+@media (hover: hover) {
+    .canvas {
+        cursor: grab;
+    }
+
+    .canvas:active {
+        cursor: grabbing;
+    }
+}

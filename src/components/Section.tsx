@@ -8,9 +8,11 @@ interface SectionProps {
     className?: string;
     id?: string;
     variant?: 'default' | 'dark' | 'hero';
+    /** Full-bleed layer behind the content. */
+    backdrop?: React.ReactNode;
 }
 
-const Section: React.FC<SectionProps> = ({ children, className = '', id, variant = 'default' }) => {
+const Section: React.FC<SectionProps> = ({ children, className = '', id, variant = 'default', backdrop }) => {
     const isHero = variant === 'hero';
     const ref = useRef<HTMLElement>(null);
     const [isVisible, setIsVisible] = useState(isHero);
@@ -38,6 +40,7 @@ const Section: React.FC<SectionProps> = ({ children, className = '', id, variant
             id={id}
             className={`${styles.section} ${styles[variant]} ${className} ${isVisible ? styles.visible : ''}`}
         >
+            {backdrop}
             <div className={styles.container}>
                 {children}
             </div>

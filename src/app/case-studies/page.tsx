@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
 import { caseStudies, getCategoryLabel, getServiceLabel } from '@/data/caseStudies';
+import FilterGrid from '@/components/FilterGrid';
+import { buildFilterOptions } from '@/lib/filters';
 import BackToTop from '@/components/BackToTop';
 import { canonicalUrl, createPageMetadata } from '@/lib/seo';
 
@@ -87,12 +89,18 @@ export default function CaseStudiesPage() {
 
             {/* Projects Grid */}
             <Section id="projects-grid">
-                <div className={styles.grid}>
-                    {caseStudies.map((caseStudy, index) => (
+                <FilterGrid
+                    label="סינון פרויקטים לפי תחום"
+                    options={buildFilterOptions(caseStudies, (study) => study.services, getServiceLabel)}
+                    className={styles.grid}
+                    items={caseStudies.map((caseStudy, index) => ({
+                        id: caseStudy.id,
+                        keys: caseStudy.services,
+                        node: (
                         <Link
-                            key={caseStudy.id}
                             href={`/case-studies/${caseStudy.slug}`}
                             className={styles.card}
+                            data-tilt
                         >
                             <div className={styles.cardImage}>
                                 <div className={styles.imagePlaceholder}>
@@ -122,8 +130,9 @@ export default function CaseStudiesPage() {
                                 </div>
                             </div>
                         </Link>
-                    ))}
-                </div>
+                        ),
+                    }))}
+                />
             </Section>
 
             {/* CTA Section */}

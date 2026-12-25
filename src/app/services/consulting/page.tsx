@@ -1,8 +1,8 @@
 import Section from '@/components/Section';
-import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import QuickAnswer from '@/components/QuickAnswer';
 import ServiceExtras from '@/components/ServiceExtras';
+import ServiceHero from '@/components/ServiceHero';
 import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
@@ -22,13 +22,12 @@ export default function Consulting() {
     return (
         <main>
             <JsonLd data={createServiceSchema(servicesSeo.consulting)} />
-            <Section variant="hero" className={styles.hero}>
-                <Breadcrumbs items={breadcrumbItems} />
-                <h1 className={styles.heroTitle}>ייעוץ ותכנון מערכות מתח נמוך</h1>
-                <p className={styles.heroSubtitle}>
-                    התכנון הנכון בהתחלה חוסך כאבי ראש בהמשך. אנחנו מתכננים - אתם נהנים.
-                </p>
-            </Section>
+            <ServiceHero
+                system="consulting"
+                breadcrumbs={breadcrumbItems}
+                title="ייעוץ ותכנון מערכות מתח נמוך"
+                subtitle="התכנון הנכון בהתחלה חוסך כאבי ראש בהמשך. אנחנו מתכננים - אתם נהנים."
+            />
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>

@@ -1,8 +1,8 @@
 import Section from '@/components/Section';
-import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import QuickAnswer from '@/components/QuickAnswer';
 import ServiceExtras from '@/components/ServiceExtras';
+import ServiceHero from '@/components/ServiceHero';
 import { serviceContent } from '@/data/serviceContent';
 import { servicesSeo } from '@/data/services';
 import { createPageMetadata, createServiceSchema } from '@/lib/seo';
@@ -22,13 +22,12 @@ export default function AudioVideo() {
     return (
         <main>
             <JsonLd data={createServiceSchema(servicesSeo.audioVideo)} />
-            <Section variant="hero" className={styles.hero}>
-                <Breadcrumbs items={breadcrumbItems} />
-                <h1 className={styles.heroTitle}>מערכות אודיו וידאו וקולנוע ביתי</h1>
-                <p className={styles.heroSubtitle}>
-                    סאונד שמרגישים, רמקולים שלא רואים. טכנולוגיה ביישנית בשירות החוויה.
-                </p>
-            </Section>
+            <ServiceHero
+                system="audioVideo"
+                breadcrumbs={breadcrumbItems}
+                title="מערכות אודיו וידאו וקולנוע ביתי"
+                subtitle="סאונד שמרגישים, רמקולים שלא רואים. טכנולוגיה ביישנית בשירות החוויה."
+            />
 
             <Section className={styles.contentSection}>
                 <div className={styles.container}>

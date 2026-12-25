@@ -1,0 +1,53 @@
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.option {
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    background: transparent;
+    color: #e0e0e0;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.option:hover {
+    border-color: hsl(var(--color-primary));
+}
+
+.option[aria-pressed='true'] {
+    border-color: hsl(var(--color-primary));
+    background: hsl(var(--color-primary));
+    color: #000;
+    font-weight: 600;
+}
+
+.count {
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+
+.cell {
+    display: grid;
+    min-width: 0;
+    animation: appear 0.4s ease-out;
+}
+
+.cell[hidden] {
+    display: none;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
